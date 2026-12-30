@@ -1,6 +1,6 @@
 # Research ledger · Three limits on the torus
 
-[Overview](README.md) · [Proof table](SU.md#what-is-held-fixed) · [Five open cases](#five-open-cases) · [Finite-rank checks](#finite-rank-checks) · [Data](plot-data.json)
+[Overview](README.md) · [Proof table](SU.md#what-is-held-fixed) · [Five open cases](#five-open-cases) · [Finite-rank checks](#finite-rank-checks) · [Relaxation](#relaxation) · [Atlas data](plot-data.json)
 
 **30 December 2026.** This ledger records the scope of the arguments in these notes. They are open for review. The calculations below check finite-rank inputs.
 
@@ -41,9 +41,19 @@ For comparison, the [U(N) rectangle in axial gauge](AXIAL.md#5-why-all-six-order
 
 [![Initial means of the real normalized trace at ranks 2, 3, 4, 6 and 8, with the analytic target shown separately.](finite-rank.png)](su-results.txt)
 
-The [specific tilt](SU.md#3-a-nonstationary-family-that-changes-the-measured-loop) raises the initial real mean by one quarter of its Gibbs variance. At $\tau=8$ the increase is about 0.03106 for SU(2) and 0.00170 for SU(8). Each point comes from a [character sum](SU.md#6-reproducing-the-finite-rank-checks) at outer height 14. The [tail bounds](su-results.txt) apply to raw moments and exclude floating-point roundoff. The lines connect sampled ranks. No stochastic trajectory was simulated.
+The [specific tilt](SU.md#3-a-nonstationary-family-that-changes-the-measured-loop) raises the initial real mean by one quarter of its Gibbs variance. At $\tau=8$ the increase is about 0.03106 for SU(2) and 0.00170 for SU(8). Each point comes from a [character sum](SU.md#6-reproducing-the-finite-rank-checks) at outer height 14. The [tail bounds](su-results.txt) apply to raw moments and exclude floating-point roundoff. The lines connect sampled ranks. This figure uses static sums. The time-dependent measurements appear below.
 
 The [U(N) checks](results.txt) include independent bridge sampling at fixed lifted charge. The [proof of freezing](TORUS.md#4-why-fixed-time-preserves-the-initial-condition-in-the-limit) uses the diffusion estimate and [uniform bounds](UNIFORM.md).
+
+## Relaxation
+
+| Question | Evidence | Scope |
+|---|---|---|
+| How fast does the SU(2) trace decorrelate? | [468 simulated chains](spectral-gap/runs/) and [rate estimates](spectral-gap/README.md) | Early decay is resolved. No limiting plateau is identified. |
+| Can strip ratios detect a frozen mode? | [Gaussian calibration](spectral-gap/README.md#gaussian-calibration) and [values](spectral-gap/controls.txt) | In a mixture of permanently frozen sectors the rate tends to zero. |
+| How small can the U(N) Langevin gap be? | [Variational proof](spectral-gap/BOUND.md) and [interval calculations](spectral-gap/bounds.txt) | At heat area 8 the uniform upper bound is 2.27 × 10⁻¹² on the 8 × 8 grid. [Section 5](spectral-gap/BOUND.md#5-rank-growth-at-fixed-fine-mesh) treats growth in rank. |
+
+These statements concern stochastic time. The determinant observable is trivial on SU(N), so the proof supplies no upper bound for the SU(2) trace experiment. The five open cases above remain open.
 
 ## Rebuild the figures
 
