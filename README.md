@@ -59,6 +59,12 @@ The two U(N) examples disprove a blanket claim of commutation. They change sever
 
 The proofs leave open the corresponding general question for a gauge-covariant stochastic quantization in a fixed bundle with a flat start and fundamental Wilson loops. They do not establish a four-dimensional result or reflection positivity at finite stochastic time. Neither temporal mixing nor reversibility alone establishes Euclidean reflection positivity.
 
+## A separate Hamiltonian question in 2+1 dimensions
+
+[**Fully pinned SU(2) gap**](pinned-gap/README.md) · [Research note](pinned-gap/Pinned-Gap.pdf) · [Lean proofs](pinned-gap/PinnedGap.lean)
+
+For the fully pinned, small-$x$ regime of Yu Tong’s Theorem 2, keeping the first excited weight in a two-time heat-trace estimate raises the comparison lower bound from $\log(2)/41$ to $\log(9/2)/41$. The calculation concerns a finite-volume Hamiltonian. The five open stochastic limit orders above remain open.
+
 ## Reproduce the checks
 
 Python 3.10 or later suffices for the deterministic calculations and tests. NumPy is optional for sampling. [Regenerating the atlas](LEDGER.md#rebuild-the-figures) requires Matplotlib. The [spectral gap checks and simulation](spectral-gap/README.md#reproduce) have separate dependencies.

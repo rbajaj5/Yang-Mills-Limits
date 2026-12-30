@@ -57,6 +57,10 @@ The [U(N) checks](results.txt) include independent bridge sampling at fixed lift
 
 These statements concern stochastic time. The determinant observable is trivial on SU(N), so the U(N) determinant argument supplies no upper bound for the SU(2) trace experiment. The five open cases above remain open.
 
+## Finite-volume Hamiltonian in 2+1 dimensions
+
+[Fully pinned SU(2) gap](pinned-gap/README.md) · The standalone Lean proofs cover the two-time comparison, the stability estimate and the scalar compact-interval estimate under their stated hypotheses. Applying them to Yu Tong’s Hamiltonian requires the physical comparison estimates. The proposed small-$x$ floor of 1.92 still depends on uniform trace matching at each fixed enlarged time, equation (4) of the [note](pinned-gap/Pinned-Gap.pdf). This calculation is separate from the stochastic limits above.
+
 ## Rebuild the figures
 
 The [renderer](plot_atlas.py) adapts the palette, source checks and reproducible figures from Ravi Bajaj’s [Hodge Lab idea atlas](https://github.com/rbajaj5/hodge-lab/blob/3747ea89b233a83f7298fe6e1b0501ec744af58b/experiments/plot_idea_atlas.py). All mathematical inputs come from this repository.
