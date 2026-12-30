@@ -1,2 +1,50 @@
-# Yang-Mills-Limits
-Large rank, stochastic equilibrium and continuum limits for Wilson loops in two-dimensional Yang–Mills theory. Proofs and reproducible checks.
+# Do three limits commute in 2D Yang–Mills theory?
+
+**Sometimes.** A rectangular loop in complete axial gauge gives the same answer in all six orders. A determinant Wilson loop on a torus gives two different answers. The difference survives the large-rank limit.
+
+These research notes specify the stochastic dynamics, cutoff, observable and initial law in each experiment. The arguments below are deductions from the sources linked in the proofs. They have not been peer reviewed.
+
+## The six orders
+
+Each column gives an **expected** Wilson observable for $U(N)$. Read each row from left to right, taking the first limit first. Rank means $N\to\infty$, refinement means $m\to\infty$ at fixed physical area, and equilibrium means stochastic time $s\to\infty$. The coupling $\lambda$ stays fixed in the metric $N\operatorname{Tr}(X^*Y)$.
+
+| First → second → last | Rectangle, once | Rectangle, twice | Torus, initial charge 1 |
+|---|---:|---:|---:|
+| Equilibrium → refinement → rank | $e^{-T/2}$ | $(1-T)e^{-T}$ | $0$ |
+| Equilibrium → rank → refinement | $e^{-T/2}$ | $(1-T)e^{-T}$ | $0$ |
+| Refinement → equilibrium → rank | $e^{-T/2}$ | $(1-T)e^{-T}$ | $e^{-3\tau/32}$ |
+| Refinement → rank → equilibrium | $e^{-T/2}$ | $(1-T)e^{-T}$ | $e^{-3\tau/32}$ |
+| Rank → equilibrium → refinement | $e^{-T/2}$ | $(1-T)e^{-T}$ | $e^{-3\tau/32}$ |
+| Rank → refinement → equilibrium | $e^{-T/2}$ | $(1-T)e^{-T}$ | $e^{-3\tau/32}$ |
+
+$T$ is $\lambda$ times the enclosed rectangular area. $\tau$ is $\lambda$ times the **total** torus area. The torus loop encloses one quarter of that area.
+
+## Why the answer changes
+
+[**Rectangle proof**](AXIAL.md) · Start at the zero field and run the gradient Langevin equation after complete axial gauge fixing. The observable is the normalized trace of the boundary holonomy or its square. A spectral covariance estimate controls relaxation uniformly in the cutoff. Wick expansion controls rank and refinement together for fixed products of rectilinear loop traces. For two windings the continuum equilibrium answer still depends on rank,
+
+$$
+e^{-T}\big[\cosh(T/N)-N\sinh(T/N)\big].
+$$
+
+[**Torus proof**](TORUS.md) · Start local heat-kernel link Langevin dynamics in the lattice Gibbs law conditioned on charge one. Then allow the process to move freely. Measure the imaginary part of the determinant of a quarter-area loop. At fixed mesh and rank, equilibrium averages over fluxes, giving zero by symmetry. At fixed time, refinement or large rank makes it unlikely for a plaquette eigenvalue to approach the branch cut where the charge changes. The conditional loop expectation persists. At $\tau=8$ the two answers are **0 and 0.47236655**.
+
+[**Uniform estimates**](UNIFORM.md) · This is the step needed for taking rank first. A character bound controls the cost of conditioning on the flux, and a short-time matrix Brownian motion estimate controls large eigenangles. The torus proof also gives a variant starting at charge zero.
+
+## What the comparison establishes
+
+The two examples disprove a blanket claim of commutation. They change several features simultaneously. In particular the torus uses the determinant representation, which is trivial on $SU(N)$. Within the torus example the initial law, generator and observable are identical across all six orders.
+
+The proofs leave open the corresponding general question for a gauge-covariant stochastic quantization in a fixed bundle with a flat start and fundamental Wilson loops. They do not establish a four-dimensional result or reflection positivity at finite stochastic time. Neither temporal mixing nor reversibility alone establishes Euclidean reflection positivity.
+
+## Reproduce the checks
+
+Python 3.10 or later suffices for the deterministic calculations and tests. NumPy is optional for sampling.
+
+```sh
+python -m unittest -v
+python check_limits.py
+python check_limits.py --sample
+```
+
+[Reference output](results.txt) was generated with Python 3.12.16 and NumPy 2.3.5. The [script](check_limits.py) evaluates the finite-cutoff Gaussian matrix formulas using Hermite polynomials. The optional sampler draws independent GUE matrix products and real Gaussian bridges using seed 42017. It checks the conditional bridge formula, without simulating transitions between flux sectors. The [tests](test_limits.py) include an explicit periodic charge-one configuration, a Poisson summation check and a rank-two determinant identity. The analytic estimates establish the orders of limits.

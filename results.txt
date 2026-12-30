@@ -1,0 +1,30 @@
+Unit square, tau=2, s=2. Finite spectral cutoffs
+  N    m    winding 1    winding 2
+  1    4    0.3869128    0.0224106
+  1   16    0.3725824    0.0192703
+  1   64    0.3690615    0.0185522
+  1  eq.    0.3678794    0.0183156   continuum at equilibrium
+  2    4    0.3752429   -0.1133680
+  2   16    0.3696966   -0.1103015
+  2   64    0.3683423   -0.1095192
+  2  eq.    0.3678794   -0.1092591   continuum at equilibrium
+  8    4    0.3716611   -0.1341764
+  8   16    0.3687992   -0.1339907
+  8   64    0.3681178   -0.1339323
+  8  eq.    0.3678794   -0.1339123   continuum at equilibrium
+ 16    4    0.3714829   -0.1350093
+ 16   16    0.3687544   -0.1350004
+ 16   64    0.3681066   -0.1349870
+ 16  eq.    0.3678794   -0.1349820   continuum at equilibrium
+joint       0.3678794   -0.1353353
+
+Quarter-area determinant loop, tau=8. Analytic predictions
+                      time first   mesh or rank first
+Q=1 imaginary         0.00000000   0.47236655
+Q=0 real              0.40378925   0.47236655
+
+Independent sampling checks, 12000 draws, seed 42017
+                     estimate     formula      std.error
+winding 1            0.475378     0.477181    0.001762
+winding 2           -0.097655    -0.096067    0.002447
+lifted k=1 bridge    0.471440     0.472367    0.005007
