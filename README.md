@@ -1,6 +1,6 @@
 # Do three limits commute in 2D Yang–Mills theory?
 
-[Research ledger](LEDGER.md) · [SU(N) proof table](SU.md#what-is-held-fixed) · [U(N) comparison](#the-six-orders-for-un) · [SU(2) experiments](spectral-gap/README.md) · [U(N) gap proof](spectral-gap/BOUND.md)
+[Research ledger](LEDGER.md) · [SU(N) proof table](SU.md#what-is-held-fixed) · [U(N) comparison](#the-six-orders-for-un) · [SU(2) experiments](spectral-gap/README.md) · [U(N) gap proof](spectral-gap/BOUND.md) · [Center flux](spectral-gap/CENTER-FLUX.md)
 
 **The starting law and the observable matter.** On the torus, a charge-one U(N) determinant loop keeps a signal if mesh refinement or large rank comes first. Taking equilibrium first erases it. For the SU(N) normalized trace, the arguments here give a common value in 19 of 24 cases across four starting laws. Five cases remain unresolved.
 
@@ -50,6 +50,8 @@ e^{-T}\big[\cosh(T/N)-N\sinh(T/N)\big].
 [**SU(2) experiments**](spectral-gap/README.md) · In 468 chains on three grids, we measured the equilibrium autocovariance of the normalized trace. On the 8 × 8 grid, the estimated decay rate falls from 9.27 to 4.09 over the first five strip pairs. The later data do not identify a spectral gap. [Print the strips](spectral-gap/Wilson-Strips.pdf) to measure the ratios by weight.
 
 [**U(N) spectral gap proof**](spectral-gap/BOUND.md) · A determinant flux test function gives an upper bound of $`2.27\times10^{-12}`$ on the 8 × 8 grid at heat area 8, uniformly in rank. A second estimate shows that the gap tends to zero with rank on sufficiently fine fixed grids. Both estimates concern the fixed-speed Langevin generator. The determinant test is constant on SU(N).
+
+[**SU(N) and PSU(N) proofs for review**](spectral-gap/CENTER-FLUX.md) · At fixed rank and heat area, the proposed SU(N) lower bound rules out exponential decay of the gap in the number of faces, even with a fixed central twist. For PSU(N) with all ’t Hooft flux sectors included, the proposed upper and lower bounds give the same leading exponential rate. [Audit questions](spectral-gap/CENTER-FLUX.md#audit-questions) · [Seven-page PDF](spectral-gap/Center-Flux.pdf)
 
 ## What the comparison establishes
 

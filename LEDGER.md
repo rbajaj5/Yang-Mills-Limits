@@ -52,8 +52,10 @@ The [U(N) checks](results.txt) include independent bridge sampling at fixed lift
 | How fast does the SU(2) trace decorrelate? | [468 simulated chains](spectral-gap/runs/) and [rate estimates](spectral-gap/README.md) | Early decay is resolved. No limiting plateau is identified. |
 | Can strip ratios detect a frozen mode? | [Gaussian calibration](spectral-gap/README.md#gaussian-calibration) and [values](spectral-gap/controls.txt) | In a mixture of permanently frozen sectors the rate tends to zero. |
 | How small can the U(N) Langevin gap be? | [Variational proof](spectral-gap/BOUND.md) and [interval calculations](spectral-gap/bounds.txt) | At heat area 8 the uniform upper bound is 2.27 × 10⁻¹² on the 8 × 8 grid. [Section 5](spectral-gap/BOUND.md#5-rank-growth-at-fixed-fine-mesh) treats growth in rank. |
+| How small can the gap be for SU(N) with one fixed twist? | [Proposed lower bound by bridge bisection](spectral-gap/CENTER-FLUX.md#4-from-midpoint-estimates-to-the-gap) | At fixed rank and heat area, the bound excludes exponential decay in the number of faces. It allows slower decay. |
+| What changes when PSU(N) includes all ’t Hooft flux sectors? | [Proposed exponent from the flux test and overlap](spectral-gap/CENTER-FLUX.md#5-the-cost-of-changing-the-flux) and [SO(3) intervals](spectral-gap/so3_intervals.txt) | The leading exponent is at fixed rank. For SO(3) at heat area 8 the 8 × 8 upper bound is 1.92 × 10⁻¹¹. |
 
-These statements concern stochastic time. The determinant observable is trivial on SU(N), so the proof supplies no upper bound for the SU(2) trace experiment. The five open cases above remain open.
+These statements concern stochastic time. The determinant observable is trivial on SU(N), so the U(N) determinant argument supplies no upper bound for the SU(2) trace experiment. The five open cases above remain open.
 
 ## Rebuild the figures
 
