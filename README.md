@@ -14,7 +14,7 @@ The starting law matters. For identity links this analysis covers three orders. 
 
 ## The six orders for U(N)
 
-Each column gives an **expected** Wilson observable for $U(N)$. Read each row from left to right, taking the first limit first. Rank means $N\to\infty$, refinement means $m\to\infty$ at fixed physical area, and equilibrium means stochastic time $s\to\infty$. The coupling $\lambda$ stays fixed in the metric $N\operatorname{Tr}(X^*Y)$.
+Each column gives an **expected** Wilson observable for $U(N)$. Read each row from left to right, taking the first limit first. Rank means $N\to\infty$, refinement means $m\to\infty$ at fixed physical area, and equilibrium means stochastic time $s\to\infty$. The coupling $\lambda$ stays fixed in the metric $`N\,\mathrm{Tr}(X^*Y)`$.
 
 | First → second → last | Rectangle, once | Rectangle, twice | Torus, initial charge 1 |
 |---|---:|---:|---:|

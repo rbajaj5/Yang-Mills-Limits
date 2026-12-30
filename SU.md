@@ -11,10 +11,10 @@ Use the unit flat torus and the local link Langevin dynamics of [TORUS.md](TORUS
 $$
 d\pi_{N,m}=\rho\,dU,\quad
 \rho=Z_N(\tau)^{-1}\prod_f p_\delta(P_f),\quad
-\mathcal L=\rho^{-1}\sum_e\operatorname{div}_e(\rho\nabla_e),\quad P_s=e^{s\mathcal L}.
+\mathcal L=\rho^{-1}\sum_e\mathrm{div}_e(\rho\nabla_e),\quad P_s=e^{s\mathcal L}.
 $$
 
-Use probability Haar measure, metric $N\operatorname{Tr}(X^*Y)$, and heat generator $\Delta/2$. The link diffusion has the displayed fixed speed. Put $W_\ell(U)=N^{-1}\operatorname{Tr}\operatorname{Hol}_\ell(U)$ in the defining representation. The quantity tested is $F_{N,m}(s)=\nu_{N,m}(P_s W_\ell)$ for the specified initial law $\nu_{N,m}$. All limits below are for expectations. Take a fixed geometric loop carried by a coarse grid, with each edge subdivided on compatible refinements.
+Use probability Haar measure, metric $`N\,\mathrm{Tr}(X^*Y)`$, and heat generator $\Delta/2$. The link diffusion has the displayed fixed speed. Put $`W_\ell(U)=N^{-1}\mathrm{Tr}\,\mathrm{Hol}_\ell(U)`$ in the defining representation. The quantity tested is $F_{N,m}(s)=\nu_{N,m}(P_s W_\ell)$ for the specified initial law $\nu_{N,m}$. All limits below are for expectations. Take a fixed geometric loop carried by a coarse grid, with each edge subdivided on compatible refinements.
 
 **Reading the table.** R means rank $N\to\infty$, M means mesh refinement $m\to\infty$, and S means equilibrium $s\to\infty$. Read from left to right. A check means the common value $e^{-\tau/8}$ is proved here for the quarter-square. A dash marks an order left unresolved here.
 
@@ -25,7 +25,7 @@ Use probability Haar measure, metric $N\operatorname{Tr}(X^*Y)$, and heat genera
 | All links identity, dyadic grids | ✓ | ✓ | ✓ | — | — | — |
 | Literal lattice $Q=1$, $N\ge3$ | ✓ | ✓ | — | — | ✓ | ✓ |
 
-Here $Q=\sum_f\operatorname{Tr}\operatorname{Arg}(P_f)/(2\pi)$ uses principal **eigenangles**. On $SU(N)$ each summand is already an integer. It need not vanish on a coarse grid, even though every determinant is one. Charge zero conditioning and the zero connection are different initial states. The former conditions a random Gibbs field. The latter fixes every link. The old determinant observable is identically one on this group, with identically zero imaginary part.
+Here $Q=\sum_f\mathrm{Tr}\,\mathrm{Arg}(P_f)/(2\pi)$ uses principal **eigenangles**. On $SU(N)$ each summand is already an integer. It need not vanish on a coarse grid, even though every determinant is one. Charge zero conditioning and the zero connection are different initial states. The former conditions a random Gibbs field. The latter fixes every link. The old determinant observable is identically one on this group, with identically zero imaginary part.
 
 ## 1. The equilibrium input
 
@@ -43,7 +43,7 @@ $$
 C_{\tau-a},\qquad C_b=\prod_{j\ge1}(1-e^{-bj/4})^{-2}.
 $$
 
-Under the disk law $p_a$, the fundamental Casimir is $c_F=1-N^{-2}$ and the adjoint Casimir is $2$ in this metric. The decomposition of the fundamental times its conjugate into the scalar and adjoint representations gives, with $W=\operatorname{Tr}(u)/N$,
+Under the disk law $p_a$, the fundamental Casimir is $c_F=1-N^{-2}$ and the adjoint Casimir is $2$ in this metric. The decomposition of the fundamental times its conjugate into the scalar and adjoint representations gives, with $W=\mathrm{Tr}(u)/N$,
 
 $$
 \mathbb E_{p_a}W=e^{-ac_F/2},\qquad
@@ -87,19 +87,19 @@ In each case the remaining two limits commute. This also gives joint convergence
 
 ## 3. A nonstationary family that changes the measured loop
 
-Take dyadic $m=2^j$ and an initial law $d\nu=f_N\,d\pi$ where $f_N$ is a nonnegative mean-one bounded continuous function of finitely many **fixed** dyadic loop holonomies, invariant under gauge transformations. Use the same function on each refinement and assume $\sup_N\|f_N\|_{L^2(\pi)}<\infty$. One example for the observed loop is
+Take dyadic $m=2^j$ and an initial law $d\nu=f_N\,d\pi$ where $f_N$ is a nonnegative mean-one bounded continuous function of finitely many **fixed** dyadic loop holonomies, invariant under gauge transformations. Use the same function on each refinement and assume $\sup_N\Vert f_N\Vert_{L^2(\pi)}<\infty$. One example for the observed loop is
 
 $$
-f_N=1+\tfrac14(\operatorname{Re} W_\ell-\pi\operatorname{Re} W_\ell).
+f_N=1+\tfrac14(\mathrm{Re}\,W_\ell-\pi\,\mathrm{Re}\,W_\ell).
 $$
 
-It lies between $1/2$ and $3/2$ and shifts the initial real expectation by $\operatorname{Var}_\pi(\operatorname{Re}W_\ell)/4$, strictly positive for a simple disk loop at finite rank.
+It lies between $1/2$ and $3/2$ and shifts the initial real expectation by $`\mathrm{Var}_\pi(\mathrm{Re}\,W_\ell)/4`$, strictly positive for a simple disk loop at finite rank.
 
 By invariance and Jensen's inequality $P_s$ contracts $L^2(\pi)$. Therefore
 
 $$
 \sup_{m,s}|\nu P_s W_\ell-\Phi(\ell)|
-\le\|f_N\|_2\,\|W_\ell-\Phi(\ell)\|_2\longrightarrow0 .
+\le\Vert f_N\Vert_2\,\Vert W_\ell-\Phi(\ell)\Vert_2\longrightarrow0 .
 $$
 
 Both norms on the right use the fixed coarse graph. This proves any joint limit with rank growing and both R-first orders. The S-first orders use finite-lattice ergodicity. For M first, the [fixed-rank argument](SU-DYNAMICS.md) proves existence at every fixed time and convergence of that continuum expectation to equilibrium at long times. This proves MSR. Passing the uniform estimate through the mesh limit proves MRS. These arguments work for every fixed dyadic rectilinear loop.
@@ -116,7 +116,7 @@ $$
 \le\frac{\sqrt{2a\,[D(\nu\Vert\pi)+\log C_{\tau-a}]}}{N}.}
 $$
 
-Indeed under $p_a$ the centered trace is a stochastic integral of $e^{-c_F(a-r)/2}\operatorname{tr}_N(U_r\,dB_r)$ over $0\le r\le a$. For a real projection in any complex direction its bracket is at most $a/N^2$. To see this, sum the squared trace coefficients over the orthonormal traceless basis. Including the scalar direction gives exactly $1/N^2$ by Hilbert–Schmidt completeness. The exponential martingale bound on the disk thus gives a moment generating function at most $\exp(t^2 a/(2N^2))$. The density domination in section 1 costs a factor $C_{\tau-a}$. Apply the entropy variational inequality to the state at time $s$, use $D(\nu P_s\Vert\pi)\le D(\nu\Vert\pi)$, choose the projection along the mean difference, and optimize in $t>0$.
+Indeed under $p_a$ the centered trace is a stochastic integral of $`e^{-c_F(a-r)/2}\mathrm{tr}_N(U_r\,dB_r)`$ over $0\le r\le a$. For a real projection in any complex direction its bracket is at most $a/N^2$. To see this, sum the squared trace coefficients over the orthonormal traceless basis. Including the scalar direction gives exactly $1/N^2$ by Hilbert–Schmidt completeness. The exponential martingale bound on the disk thus gives a moment generating function at most $\exp(t^2 a/(2N^2))$. The density domination in section 1 costs a factor $C_{\tau-a}$. Apply the entropy variational inequality to the state at time $s$, use $D(\nu P_s\Vert\pi)\le D(\nu\Vert\pi)$, choose the projection along the mean difference, and optimize in $t>0$.
 
 Thus consistent bounded continuous tilts at each rank with entropy $o(N^2)$ also yield all six orders for this disk loop, even without a uniform $L^2$ bound. For the conditional law of an event $E$ the entropy is $-\log\pi(E)$. [The charge-one calculation](SU-DEFECT.md) uses this fact.
 
@@ -126,10 +126,10 @@ The [flat-start argument](SU-DYNAMICS.md#flat-start) supplies MSR in addition to
 
 ## 6. Reproducing the finite-rank checks
 
-The [character calculation](su_checks.py) checks the Gibbs mean and the tilted initial mean. It evaluates the following exact representation formula up to a controlled outer truncation. Put $b=\tau-a$ and $g_a(\alpha)=e^{-a c(\alpha)/2}$. Define a transition $K_F$ from $\alpha$ to the summands $\beta$ of $\alpha\otimes F$ with probabilities $\operatorname{mult}(\beta)\dim\beta/(N\dim\alpha)$. Set $K=(K_F+K_{\bar F})/2$. For $j=1,2$,
+The [character calculation](su_checks.py) checks the Gibbs mean and the tilted initial mean. It evaluates the following exact representation formula up to a controlled outer truncation. Put $b=\tau-a$ and $g_a(\alpha)=e^{-a c(\alpha)/2}$. Define a transition $K_F$ from $\alpha$ to the summands $\beta$ of $\alpha\otimes F$ with probabilities $\mathrm{mult}(\beta)\dim\beta/(N\dim\alpha)$. Set $K=(K_F+K_{\bar F})/2$. For $j=1,2$,
 
 $$
-\pi[(\operatorname{Re}W)^j]=
+\pi[(\mathrm{Re}\,W)^j]=
 \frac{\sum_\alpha e^{-b c(\alpha)/2}(K^j g_a)(\alpha)}
 {\sum_\alpha e^{-\tau c(\alpha)/2}} .
 $$

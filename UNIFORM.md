@@ -66,18 +66,18 @@ To obtain this identity, insert the conditional probability of the path event gi
 
 ## 3. Excursions of unitary Brownian motion
 
-For ordinary group Brownian motion (see [Collins–Dahlqvist–Kemp, section 2.1](https://arxiv.org/abs/1502.06186) for the normalization) write $dU_r=U_r\,dB_r-\frac12U_r\,dr$ in Itô form. Here $B$ is skew-Hermitian Brownian motion in the metric $N\operatorname{Tr}(X^*Y)$. The drift follows from $\sum X_j^2=-I$ for an orthonormal Lie algebra basis. For unit complex vectors $v,w$,
+For ordinary group Brownian motion (see [Collins–Dahlqvist–Kemp, section 2.1](https://arxiv.org/abs/1502.06186) for the normalization) write $dU_r=U_r\,dB_r-\frac12U_r\,dr$ in Itô form. Here $B$ is skew-Hermitian Brownian motion in the metric $`N\,\mathrm{Tr}(X^*Y)`$. The drift follows from $\sum X_j^2=-I$ for an orthonormal Lie algebra basis. For unit complex vectors $v,w$,
 
 $$
 \sum_j|v^*U_r X_j w|^2=1/N,
 $$
 
-by completeness of the same basis. Thus the real and imaginary parts of the scalar martingale obtained from the matrix martingale $R_r=\int_0^r U_\ell\,dB_\ell$ via $v^* R_r w$ each have quadratic variation at most $\delta/N$ up to time $\delta$.
+by completeness of the same basis. Thus the real and imaginary parts of the scalar martingale obtained from the matrix martingale $R_r=\int_0^r U_\ell\,dB_\ell$ via $`v^* R_r w`$ each have quadratic variation at most $\delta/N$ up to time $\delta$.
 
-For $\delta\le1$, an excursion $\sup_{r\le\delta}\|U_r-I\|_{\rm op}\ge1$ implies $\sup_{r\le\delta}\|R_r\|_{\rm op}\ge1/2$. Approximate both optimizing vectors by a $1/4$-net of the complex unit sphere of cardinality at most $9^{2N}$ by real volume comparison. The approximation loses at most half the operator norm. Some net pair therefore has scalar modulus at least $1/4$, so one real component in absolute value reaches $1/(4\sqrt2)$. The exponential martingale maximal inequality and a union bound yield
+For $\delta\le1$, an excursion $\sup_{r\le\delta}\Vert U_r-I\Vert_{\mathrm{op}}\ge1$ implies $\sup_{r\le\delta}\Vert R_r\Vert_{\mathrm{op}}\ge1/2$. Approximate both optimizing vectors by a $1/4$-net of the complex unit sphere of cardinality at most $9^{2N}$ by real volume comparison. The approximation loses at most half the operator norm. Some net pair therefore has scalar modulus at least $1/4$, so one real component in absolute value reaches $1/(4\sqrt2)$. The exponential martingale maximal inequality and a union bound yield
 
 $$
-\Pr\left(\sup_{r\le\delta}\|U_r-I\|_{\rm op}\ge1\right)
+\Pr\left(\sup_{r\le\delta}\Vert U_r-I\Vert_{\mathrm{op}}\ge1\right)
 \le 4\cdot 9^{4N}e^{-N/(64\delta)}
 \le 4 e^{-N/(128\delta)}
 $$
