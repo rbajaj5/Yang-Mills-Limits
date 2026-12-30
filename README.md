@@ -61,9 +61,9 @@ The proofs leave open the corresponding general question for a gauge-covariant s
 
 ## A separate Hamiltonian question in 2+1 dimensions
 
-[**Fully pinned SU(2) gap**](pinned-gap/README.md) · [Research note](pinned-gap/Pinned-Gap.pdf) · [Lean proofs](pinned-gap/PinnedGap.lean)
+[**Fully pinned SU(2) gap**](pinned-gap/README.md) · [Proof](pinned-gap/Pinned-Gap.pdf) · [Audit equation (4)](pinned-gap/AUDIT.md) · [Lean certificate](pinned-gap/GapFloor.lean)
 
-For the fully pinned, small-$x$ regime of Yu Tong’s Theorem 2, keeping the first excited weight in a two-time heat-trace estimate raises the comparison lower bound from $\log(2)/41$ to $\log(9/2)/41$. The calculation concerns a finite-volume Hamiltonian. The five open stochastic limit orders above remain open.
+For the fully pinned Hamiltonian in Yu Tong’s Theorem 2, the new argument gives a gap above **1.92** for sufficiently small $x$, uniformly over even $N\ge4$ at each sufficiently large fixed dyadic pitch. It derives uniform heat-trace matching from the manuscript’s multiscale estimates. The physical argument is open to review. Lean checks the scalar deductions. The five open stochastic limit orders above remain open.
 
 ## Reproduce the checks
 
