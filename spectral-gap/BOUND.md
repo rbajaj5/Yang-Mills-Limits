@@ -20,7 +20,7 @@ The table uses the sharper expressions in section 4, rounded outwards. Section 5
 
 ## 1. How much mass lies in odd flux sectors?
 
-Write $`\mu`$ for equilibrium and $`\delta=8/M`$. With metric $`N\,\mathrm{Tr}(X^*Y)`$`, write `$A=-\mathcal L$` and let `$\mathcal E$` be the associated Dirichlet form. The [lifted equilibrium law](../TORUS.md#3-lift-the-determinant-angles) supplies increments `$X_f$` with `$\exp(iX_f)=\det P_f$` and total `$2\pi k$`. Given `$k$`, their law is that of independent centered Gaussians of variance `$\delta$` conditioned on this total. The weights of `$k$ are proportional to
+Write $`\mu`$ for equilibrium and $`\delta=8/M`$. With metric $`N\,\mathrm{Tr}(X^*Y)`$, write $`A=-\mathcal L`$ and let $`\mathcal E`$ be the associated Dirichlet form. The [lifted equilibrium law](../TORUS.md#3-lift-the-determinant-angles) supplies increments $`X_f`$ with $`\exp(iX_f)=\det P_f`$ and total $`2\pi k`$. Given $`k`$, their law is that of independent centered Gaussians of variance $`\delta`$ conditioned on this total. The weights of $`k`$ are proportional to
 
 ```math
 t^{k^2} B_N(k),\qquad t=e^{-\pi^2/4}.
@@ -83,7 +83,7 @@ Except on an event of probability at most $`Mp`$, every lifted face has magnitud
 \langle H,g\rangle_\mu\ge q e^{-3/4}-2Mp.
 ```
 
-Each link enters two faces with opposite signs. Its determinant angle differential on a tangent increment $`X`$ is $`\mathrm{Im}\,\mathrm{Tr}\,X`$`, of dual norm one, attained at `$iI/N$`. The two contributions cancel if both adjacent angles are in the central arc. Otherwise the largest slope difference is `$1+a/w=\pi/w$`. The gradient norm at a link is therefore at most `$\pi/(4w)$` almost everywhere, and it vanishes outside an event of probability at most `$2p$`. Summing over `$2M$ links yields
+Each link enters two faces with opposite signs. Its determinant angle differential on a tangent increment $`X`$ is $`\mathrm{Im}\,\mathrm{Tr}\,X`$, of dual norm one, attained at $`iI/N`$. The two contributions cancel if both adjacent angles are in the central arc. Otherwise the largest slope difference is $`1+a/w=\pi/w`$. The gradient norm at a link is therefore at most $`\pi/(4w)`$ almost everywhere, and it vanishes outside an event of probability at most $`2p`$. Summing over $`2M`$ links yields
 
 ```math
 \mathcal E(g,g)\le 2M\cdot 2p\left(\frac{\pi}{4w}\right)^2
