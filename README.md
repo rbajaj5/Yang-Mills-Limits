@@ -1,6 +1,12 @@
 # Do three limits commute in 2D Yang–Mills theory?
 
-**Sometimes.** A rectangular loop in complete axial gauge gives the same answer in all six orders. A determinant Wilson loop on a torus gives two different answers. The difference survives the large-rank limit.
+[Research ledger](LEDGER.md) · [SU(N) proof table](SU.md#what-is-held-fixed) · [U(N) comparison](#the-six-orders-for-un) · [Finite-rank checks](LEDGER.md#finite-rank-checks)
+
+**The starting law and the observable matter.** On the torus, a charge-one U(N) determinant loop keeps a signal if mesh refinement or large rank comes first. Taking equilibrium first erases it. For the SU(N) normalized trace, the arguments here give a common value in 19 of 24 cases across four starting laws. Five cases remain unresolved.
+
+[![Six limit orders at total heat area 8. SU(N) has six covered orders for zero-charge Gibbs and consistent tilts, three for identity links and four for charge one. For U(N) the charge-one imaginary determinant gives zero with equilibrium first and 0.47237 otherwise.](limit-atlas.png)](LEDGER.md)
+
+**Read the chart** from left to right. For example, MSR takes mesh refinement first, then equilibrium, then large rank. A question mark means the argument leaves that order open. [See the five open cases](LEDGER.md#five-open-cases).
 
 These research notes specify the stochastic dynamics, cutoff, observable and initial law in each experiment. The arguments below are deductions from the sources linked in the proofs. They have not been peer reviewed.
 
@@ -47,7 +53,7 @@ The proofs leave open the corresponding general question for a gauge-covariant s
 
 ## Reproduce the checks
 
-Python 3.10 or later suffices for the deterministic calculations and tests. NumPy is optional for sampling.
+Python 3.10 or later suffices for the deterministic calculations and tests. NumPy is optional for sampling. Only [regenerating the figures](LEDGER.md#rebuild-the-figures) requires Matplotlib.
 
 ```sh
 python -m unittest -v

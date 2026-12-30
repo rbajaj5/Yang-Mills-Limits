@@ -1,6 +1,6 @@
 # SU(N) torus · Do all six orders agree?
 
-[Overview](README.md) · [Dynamics at fixed rank](SU-DYNAMICS.md) · [Rare charge-one start](SU-DEFECT.md) · [Checks](su_checks.py)
+[Overview](README.md) · [Research ledger](LEDGER.md) · [Dynamics at fixed rank](SU-DYNAMICS.md) · [Rare charge-one start](SU-DEFECT.md) · [Checks](su_checks.py)
 
 **Yes for the zero-charge Gibbs start and for consistent bounded changes of the Gibbs density.** The normalized fundamental loop around a square of one quarter of the total area has limiting expectation $e^{-\tau/8}$ in each order. At $\tau=8$ this is $0.36787944$. The same question for every initial law has no unconditional affirmative answer. A finite-rank continuum limit requires some compatibility of the preparations across meshes.
 
@@ -144,5 +144,9 @@ Truncate only the outer sum to Dynkin height $H_\alpha\le h$ as defined in [UNIF
 ```
 
 This bounds both omitted tails by geometric sums, using the exact moment bounded by one and the truncated denominator at least one. It excludes floating-point roundoff. The code uses $u=b/16$. See [reference output](su-results.txt) and [tests](test_su.py), including independent $SU(2)$ Haar quadrature. These checks concern static inputs. The semigroup arguments establish the limit orders.
+
+[![Finite-rank SU(N) means at total heat area 8. The tilt raises the real mean by about 0.03106 at rank 2 and 0.00170 at rank 8.](finite-rank.png)](LEDGER.md#finite-rank-checks)
+
+The points show initial means from the character sums. Each horizontal position is a different rank. The dashed line marks the analytic limit for this example.
 
 All extensions to dynamics here are research arguments for review. The references supply the indicated equilibrium and fixed-rank inputs.

@@ -1,0 +1,118 @@
+{
+  "tau": 8,
+  "fraction": 0.25,
+  "orders_first_to_last": [
+    "SMR",
+    "SRM",
+    "MSR",
+    "MRS",
+    "RSM",
+    "RMS"
+  ],
+  "SU_normalized_trace": [
+    {
+      "start": "Gibbs conditioned on $Q=0$",
+      "covered": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "start": "Consistent bounded tilt, dyadic grids",
+      "covered": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "start": "All links identity, dyadic grids",
+      "covered": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "start": "Literal lattice $Q=1$, $N\\ge3$",
+      "covered": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ]
+    }
+  ],
+  "covered_value": 0.36787944,
+  "U_imaginary_determinant_Q1": [
+    0.0,
+    0.0,
+    0.47236655,
+    0.47236655,
+    0.47236655,
+    0.47236655
+  ],
+  "false_means": "Unresolved in these notes. No alternative limit is asserted.",
+  "outer_height": 14,
+  "SU_static_checks": [
+    {
+      "rank": 2,
+      "gibbs": 0.48550927,
+      "tilted": 0.51657182,
+      "moment_tail": 3e-07
+    },
+    {
+      "rank": 3,
+      "gibbs": 0.41804114,
+      "tilted": 0.43075704,
+      "moment_tail": 9.59e-07
+    },
+    {
+      "rank": 4,
+      "gibbs": 0.39548821,
+      "tilted": 0.40246005,
+      "moment_tail": 1.82e-06
+    },
+    {
+      "rank": 6,
+      "gibbs": 0.3797861,
+      "tilted": 0.38283029,
+      "moment_tail": 5.1e-06
+    },
+    {
+      "rank": 8,
+      "gibbs": 0.37446997,
+      "tilted": 0.37617181,
+      "moment_tail": 9.73e-06
+    }
+  ],
+  "source_lf_sha256": {
+    "README.md": "e89a341429e9a18d66225d4179a042a72ac979aa5ced7071da8ad084075a807f",
+    "SU.md": "5c74a99a61854a78e09087caf663f5d0aa2aee358d00aee33bd893bc74cae09b",
+    "SU-DYNAMICS.md": "28a61420e3c06761ff004d69e46fbbc5fa5f280ac9204bea84205f7dbc286abe",
+    "SU-DEFECT.md": "e066e6e4d5b5bdf3e05fd5449f0a6d9a5812cc9863052235fc1c9d89cb8725e8",
+    "TORUS.md": "8377e0dfe94cbfecf136adf28bbb83cef0a84ab1ef6496da81413652b687fa27",
+    "UNIFORM.md": "f0d2a006caf6eae930a07525ddc62a45cbcceb3fac8c6fd524ba843246c6971c",
+    "su_checks.py": "eafefc7f9c29d7f2a58aa7197c23000ef2648e41fdb476b4ce51433246c06ef5",
+    "su-results.txt": "a4d86fee2043e732917258fd5ed1d767e9554bf27c86d9b924b3b1d077f669f6",
+    "check_limits.py": "73d0fb40015b852de406cea0807a256cf50379d1e0c4afa3bffb6c27fc1f3fbd",
+    "results.txt": "3b480603a4f0202c0e50aeedf72bf52e12d54246c2be36e5d0a12fc4ad66c7ba",
+    "plot_atlas.py": "ee308ea116370367793de337e97d69991393089b6233d7bda483cd2ebf8a5931"
+  },
+  "png_sha256": {
+    "limit-atlas.png": "2c1b63c6259497667798e68880bcc6c71ecae31636b6dc350d3ae70183129afb",
+    "finite-rank.png": "35101c7207adf463a6d52b7c6ae47f81916064aa13001e8da44b5a30447735ed"
+  }
+}
