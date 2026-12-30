@@ -31,9 +31,9 @@ $T$ is $\lambda$ times the enclosed rectangular area. $\tau$ is $\lambda$ times 
 
 [**Rectangle proof**](AXIAL.md) · Start at the zero field and run the gradient Langevin equation after complete axial gauge fixing. The observable is the normalized trace of the boundary holonomy or its square. A spectral covariance estimate controls relaxation uniformly in the cutoff. Wick expansion controls rank and refinement together for fixed products of rectilinear loop traces. For two windings the continuum equilibrium answer still depends on rank,
 
-$$
+```math
 e^{-T}\big[\cosh(T/N)-N\sinh(T/N)\big].
-$$
+```
 
 [**Torus proof**](TORUS.md) · Start local heat-kernel link Langevin dynamics in the lattice Gibbs law conditioned on charge one. Then allow the process to move freely. Measure the imaginary part of the determinant of a quarter-area loop. At fixed mesh and rank, equilibrium averages over fluxes, giving zero by symmetry. At fixed time, refinement or large rank makes it unlikely for a plaquette eigenvalue to approach the branch cut where the charge changes. The conditional loop expectation persists. At $\tau=8$ the two answers are **0 and 0.47236655**.
 
