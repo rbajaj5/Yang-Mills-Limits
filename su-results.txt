@@ -1,0 +1,9 @@
+SU(N) quarter square, tau=8, outer height <= 14
+N   Gibbs mean     tilted start   raw moment tail bound
+2   0.48550927     0.51657182     3.00e-07
+3   0.41804114     0.43075704     9.59e-07
+4   0.39548821     0.40246005     1.82e-06
+6   0.37978610     0.38283029     5.10e-06
+8   0.37446997     0.37617181     9.73e-06
+All six limits for the consistent tilt: 0.36787944
+Tail bounds exclude roundoff. No finite-time dynamics are simulated.
