@@ -1,0 +1,361 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,geometry,xcolor,fancyhdr,microtype}
+\geometry{left=.91in,right=.91in,top=.88in,bottom=.90in,headheight=15pt,headsep=16pt}
+\definecolor{ink}{HTML}{132F49}
+\definecolor{accent}{HTML}{00685E}
+\definecolor{muted}{HTML}{41586D}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={Two heat traces and the fully pinned SU(2) gap}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}SU(2) \enspace / \enspace FINITE VOLUME}
+\fancyhead[R]{\small\sffamily\color{muted}Kogut--Susskind \enspace $\cdot$ \enspace 2+1 dimensions}
+\fancyfoot[L]{\small\sffamily\color{muted}Research note \enspace / \enspace Yu Tong source \texttt{08d81ac} \enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\sffamily\color{accent}\bfseries\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\newcommand{\titleline}[1]{{\raggedright\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{.35em}}
+\newcommand{\topic}[1]{\par\vspace{.38em}{\large\sffamily\bfseries\color{accent}#1\par}\nobreak}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\color{ink}#1.}\enspace}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Sspace}{\mathcal S}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\src}[2]{\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/08d81acd5a5eb67d0310e6a6b9bacd51d1d09efe/#1}{#2}}
+\setlength{\parskip}{.45em}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\titleline{Two heat traces and the fully pinned gap}
+{\small\sffamily\color{muted}A comparison note on Yu Tong's finite-volume SU(2) theorem\par}
+For the gauge-invariant spectrum of $\LL_{x,1}=xH_{N,x}+P_N/x$, write
+$\Delta_{N,m}(x)=E_1-E_0$ in inverse side-length units. The comparison in
+\src{KSVacuum/HeatTrace.lean}{Yu Tong's Lean heat-trace module} gives a stronger
+constant if one retains the first excited weight in the denominator.
+For $T=41$ the new lower bound under those hypotheses is
+\[
+ \color{accent}\boxed{\displaystyle
+   \frac{\log(9/2)}{41}=0.0366848\ldots
+   \quad\text{in place of}\quad
+   \frac{\log 2}{41}=0.0169060\ldots .}
+\]
+This concerns the small-$x$ fully pinned part of the preparation path in
+\src{paper/UniformGap.tex}{Theorem 2}. The threshold in $x$ is unspecified.
+The unpinned theorem, the continuum limit and infinite volume are separate questions.
+
+\topic{A sharp inequality for the two-time ratio}
+Let $E_0\le E_1\le\cdots$ be discrete levels with multiplicities and finite
+heat trace $Z(t)$ for $t>0$. Put $\Delta=E_1-E_0$, $Q(t)=e^{tE_0}Z(t)$,
+$r=e^{-t\Delta}$, $q=Q(t)$ and $D(t)=2\log Z(t)-\log Z(2t)$. Then
+\[
+ e^{D(t)}=\frac{q^2}{Q(2t)}
+ \ \ge\ \frac{q^2}{1+r(q-1)}
+ \ \ge\ \frac{(1+r)^2}{1+r^2}.                                      \tag{1}
+\]
+Indeed, every weight after the first is at most $r$, so the sum of their
+squares is at most $r(q-1)$. For $y=q-1-r\ge0$, the second inequality
+after clearing denominators reduces to
+$y[(1+r^2)y+(1+r)(2-r+r^2)]\ge0$. A two-level system attains equality.
+For a countable spectrum take $E_n=E_1+M+n$ for $n\ge2$ and send $M$ to infinity.
+
+\topic{Use the existing error budget}
+Assume $0<t\le T$, $Q_G(t)\le11/10$, and
+\[
+ \log Z(t)\le tA+\log Z_G(t)+e,\qquad
+ \log Z(2t)\ge2tA+\log Z_G(2t)-d,\qquad 2e+d\le3/20 .
+\]
+The common shift cancels. Using $Q_G(2t)\ge1$ and $e^v\le(1-v)^{-1}$ for
+$0\le v<1$ gives
+\[
+ e^{D(t)}\le(11/10)^2 e^{3/20}\le121/85
+       =\frac{(1+2/9)^2}{1+(2/9)^2}.
+\]
+The last expression in (1) increases strictly with $r$ on $[0,1]$, so $r\le2/9$.
+Thus $\Delta\ge\log(9/2)/T$. No strict gap was assumed. The separate
+small-count estimate $7/10$ already exceeds this bound at $T=41$.
+
+\labeltext{Manuscript variant}Section 13 uses a different comparison. Its
+bound $(11/10)^3 e^{2/25}$ need not be rounded up to $3/2$. Reduce the
+$O(\delta^2)$ refinement tolerance from $1/20$ to $1/40$ by shrinking $x$.
+Then $(11/10)^3/(1-3/100-1/40)<121/85$, giving the same conclusion.
+
+\newpage
+\titleline{A stronger compact-interval estimate}
+This second improvement uses the comparison hypotheses of
+\src{KSVacuum/CompactTransfer.lean}{\texttt{Transfer.Comparison}}.
+In the notation of the manuscript's two-slice lemma, $c=\sqrt{c_*/C_*}$.
+No numerical value of this comparison constant is inferred.
+
+\topic{Keep the diagonal losses}
+Suppose $K$ is a contraction, $Ku=u$ and $Kv=zv$ for orthonormal real
+vectors with $z\le1$. For nonnegative $g,h$ write $H_g=\ip gH$,
+$J_g=\ip gJ$, both nonnegative. Assume
+\[
+ \ip g{Kg}\le\norm g\big(H_g+\norm g/1000\big),\qquad
+ \ip g{Kh}\ge c H_g J_h,\qquad c>0 ,
+\]
+with the first bound also for $J$. Set $a=999/1000$, $b=\min(c,1/(2a))$.
+Then the following separation holds even without symmetry of $K$.
+\[
+ \color{accent}\boxed{\displaystyle
+  z\le1-s(c),\qquad s(c)=\frac{2ba^2}{1+2ba}.}                      \tag{2}
+\]
+Use \src{KSVacuum/Balanced.lean}{the balanced test vector} $f=p-n$ in
+the two-plane, where $p=f_+$, $n=f_-$ and $\norm p^2=\norm n^2=1/2$.
+Define $r_g=1/2-\ip g{Kg}\ge0$ for $g=p,n$, $R=r_p+r_n$, and
+$C=\ip p{Kn}+\ip n{Kp}$. Evaluating on $f$ and $|f|$ yields
+\[
+ R+C\le1-z,\qquad C\le R.
+\]
+The majorants give $\norm g H_g,\norm g J_g\ge a/2-r_g$. If
+$R\le a/2$, multiply the nonnegative lower bounds for $p$ and $n$.
+Since $\norm p\norm n=1/2$, each oriented pairing is at least
+$b(a^2/2-aR+2r_pr_n)$. If $R>a/2$, nonnegativity suffices for the weaker
+bound $b(a^2/2-aR)$. In both cases $C\ge b(a^2-2aR)$. Now
+\[
+ (1+2ba)(1-z)\ge 2(C+2baR)+(1-2ba)(R-C)\ge2ba^2 .
+\]
+For $z=\exp(-t\Delta/x)$, $0<t\le2$ and $x\ge x_0>0$, this gives
+$\Delta\ge-x_0\log(1-s(c))/2$ in the scaled units of the comparison.
+
+\topic{What changes at fixed comparison quality}
+The old separation $s_0=\min(1/100,36c/25)$ satisfies $s_0\le36b/25$
+and $s_0\le1/100$. Hence $(1+2ba)s_0\le(36/25+2a/100)b<2ba^2$.
+The table compares the two coefficients multiplying $x_0/2$.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$c$ & Original $s_0$ & New $-\log(1-s(c))$\\
+\midrule
+$0.001$ & 0.001440 & 0.001994\\
+$0.010$ & 0.010000 & 0.019763\\
+$0.100$ & 0.010000 & 0.181955\\
+\bottomrule
+\end{tabular}
+\end{center}
+The values of $c$ here are illustrative.
+
+\labeltext{Verification}The standalone Lean file proves (1), the trace floor, the scalar step in (2) given a balanced pair, and the stability inequality on page 4. It imports only Mathlib. The physical hypotheses are inputs to these estimates.
+
+\newpage
+\titleline{Why the first physical oscillator costs two quanta}
+\labeltext{Proposed extension}Fix a sufficiently large dyadic pitch $m$ as in
+Yu Tong's Theorem 2. With $B$ the linear winding map and $W_0$ the free
+transverse frequency operator from \src{paper/UniformGap.tex}{Section 10}, put
+\[
+ M=W_0^2+B^*B\ \text{on }\Sspace,\qquad
+ \mu_{N,m}=\sqrt{\lambda_{\min}(M)}.
+\]
+Assuming the uniform comparisons of Sections 3 and 10--13 as specified
+below, the following argument gives
+\[
+ \color{accent}\boxed{\displaystyle
+ \lim_{x\downarrow0}\ \sup_{\substack{N\ge4\\N\ {\rm even}}}
+       \big|\Delta_{N,m}(x)-2\mu_{N,m}\big|=0.}                         \tag{3}
+\]
+This is an analytic extension for review. Uniform matching at each fixed enlarged time is essential. The physical matching and oscillator analysis remain outside the Lean proof.
+
+\topic{The invariant oscillator}
+Write $\mu=\mu_{N,m}$. The winding estimate gives
+$\sqrt{5/6}\le\mu\le1$, the upper bound by testing a normalized constant
+mode. The residual gauge action is a simultaneous rotation of all color
+triples. Spatial derivatives and the linear winding map act identically
+on each color. Each mode eigenspace therefore splits into copies of the
+three-dimensional rotation representation. Its fixed subspace is zero.
+Consequently no degree-one Hermite polynomial is physical. The centered
+squared radius in a lowest triplet is invariant and has excitation energy
+$2\mu$. Every higher degree costs at least $2\mu$.
+
+\topic{Small counts, $N<m^2\log^2(1/x)$}
+Use Section 10's chart, Jacobian $J$, radial cutoff $\chi$ and radius
+$s_0=x^{1/4}$. For invariant $f$, $J^{1/2}\chi f$ is invariant. Imposing
+orthogonality to the Gaussian $G$ in this chart now gives the inner lower
+bound $E_{\rm osc}+2\mu$ before comparison. The outer bound
+$E_{\rm osc}+2$ suffices since $\mu\le1$. The same localization error gives
+$E_1\ge E_{\rm osc}+2\mu-O_m(N^{15}s_0)$.
+
+For the reverse inequality use the span of $G$ and
+$G(2\mu|A_*|^2/x-3)/\sqrt 6$, where $A_*$ is one lowest color triplet.
+These are orthonormal since $2\mu|A_*|^2/x$ has the chi-square law with
+three degrees of freedom under $G^2$. Every unit vector $F$ in the span
+has $\int |A|^2|F|^2=O(xN^2)$ by Gaussian factorization. Thus
+$\norm{\chi F}^2\ge1-O(N^2s_0^2)$, preserving dimension. For the oscillator
+operator $H_0$ and form $q_0$, the product rule gives
+\[
+ q_0[\chi F]-E_{\rm osc}\norm{\chi F}^2
+ =\Re\ip{\chi^2F}{(H_0-E_{\rm osc})F}
+ +\frac{x}{2}\int |\nabla\chi|^2|F|^2
+ \le 2\mu+O(s_0^2).
+\]
+Normalize, then apply Section 10's relative form error $O_m(N^{12}s_0)$
+to $J^{-1/2}\chi F$. Since $E_{\rm osc}=O_m(N^3)$, min--max and the
+ground bounds give $|\Delta_{N,m}(x)-2\mu|\le C_m N^{15}s_0=o_m(1)$
+uniformly on these counts.
+
+\newpage
+\titleline{Large counts and the two heat traces}
+Set $R=\log(1/x)$ and take $N\ge m^2R^2$. Section 11 supplies a spacing
+$b$ with $x/(mR^2)<b\le x/R^2$ and observation mesh
+$\delta=cb/x$. Fix $T\ge80$ \emph{before} sending $x$ to zero. Choose
+$\ell=64\lceil T/(64\delta)\rceil$ and $t=\ell\delta\in[T,T+1]$ for
+small $x$. Write $G_\delta$ for the fully pinned, gauge-projected
+sampled oscillator, and $\lambda_\delta$ for its least mode frequency.
+
+\topic{The precise analytic input}
+The step to audit is uniform matching at every fixed $T$, with errors
+tending to zero. The fixed numerical tolerance of page 1 alone does
+not imply it. Use the common normalization in Sections 11--12 at
+$(\ell,2\ell)$ and the long-trace refinement in Section 13 at both
+$(\ell/2,\ell)$ and $(\ell,2\ell)$. All counts are multiples of 32.
+For each pair its short time is at least 40. The fixed enlargement of
+period ratios is allowed in Section 3. The terminal count is still
+$O_{m,T}(R^6)$, the lower bound for the time lengths in the determinant
+estimate only increases, and the long-trace loss is $O_{m,T}(\delta^2)$.
+The rounding is used only for these bounds and divisibility.
+The half-time pair supplies a refinement loss only. No equality of
+normalizations between different pairs is required. Thus for $k=1,2$,
+\[
+ \log Z(kt)=ktA+\log Z_{G_\delta}(kt)+o_{m,T}(1),\qquad
+ D_{\rm phys}(t)-D_{G_\delta}(t)=o_{m,T}(1).                          \tag{4}
+\]
+Here $Z$ is the continuous physical trace. The same $A$ for $k=1,2$ is
+essential. Equation (4) is the large-count input to the argument.
+
+\topic{Extracting the two gaps}
+The twisted Mehler determinant in Section 13 is a spectral trace.
+Expanding $\det(I-rO)^{-1}=\sum_{j\ge0}r^j\Tr(\operatorname{Sym}^j O)$
+on each frequency space and averaging over Haar leaves exactly the
+invariant multiplicities. Absolute convergence follows from the
+untwisted product. This defines $Q_{G_\delta}(u)$ at all positive
+real $u$, including off the mesh. Page 3's representation argument
+gives gap $g=2\lambda_\delta\le2$ by the constant trial (page 5).
+
+Both shifted traces satisfy $Q(41)\le3/2$ by the original time-40
+bound and monotonicity for the physical trace, and by the determinant
+bound for the oscillator. For either gap $d$ and $t\ge41$,
+\[
+ \tfrac12 e^{-td}\le\log(1+e^{-td})\le D(t)
+ \le 2(Q(t)-1)\le e^{-(t-41)d}.
+\]
+The last step factors $e^{-(t-41)d}$ out of the excited tail.
+For fixed $T$, take $x$ so small that the difference in (4) is at most
+$e^{-2(T+1)}/4$. Then $D_{\rm phys}/D_{G_\delta}\in[1/2,3/2]$. Thus
+\[
+ g-\frac{41g+\log 3}{t}\le\Delta_{N,m}(x)
+ \le g+\frac{41g+\log 4}{t-41}.
+\]
+The last inequality uses \texttt{Excitations.gap\_window} at reference time $41$. The errors are $O(1/T)$. Page 5 gives $g=2\mu+O_m(\delta^2)$.
+Choose $T$ first and then the common $x$ threshold. This proves (3)
+under the stated inputs, without requiring a growing-time error bound.
+
+\newpage
+\titleline{Controlling the lowest mode uniformly in the mesh}
+A Taylor series in $\delta W_0$ without frequency weights would be
+insufficient since $\delta\norm{W_0}$ can grow arbitrarily large.
+We only need the lowest eigenvalue.
+
+\topic{Use the inverse on the nonconstant subspace}
+Decompose a transverse field into normalized constants $z$ and a
+zero-mean component $f$. Then $B(z,f)=z+B_f f$. Set
+$W=W_0|_{\rm fast}$, $U(z,f)=(z+B_f f,f)$, and define
+\[
+ D=\frac{2W}{\delta}\tanh(\delta W/2),\quad
+ F=\frac{\sinh(\delta W_0)}{\delta W_0},\quad
+ M_\delta=U^*\operatorname{diag}(I,D)U .
+\]
+At zero frequency use $F=I$. Section 13's sampled operator satisfies
+$A_\delta-I=(\delta^2/2)F^{1/2}M_\delta F^{1/2}$ at full strength. Thus
+\[
+ \rho_\delta=\frac{2(\cosh(\delta\lambda_\delta)-1)}{\delta^2}
+ =\min_{v\ne0}\frac{\ip v{M_\delta v}}{\ip v{F^{-1}v}} .
+\]
+Testing constants gives $\lambda_\delta^2\le\rho_\delta\le1$. For $u>0$,
+$1/u\le\coth u\le1/u+u/3$. For the upper bound differentiate
+$(1+u^2/3)\sinh u-u\cosh u$ to get $(u/3)(u\cosh u-\sinh u)\ge0$.
+Therefore $0\le D^{-1}-W^{-2}\le(\delta^2/12)I$. Conjugating by $U^{-1}$
+and using $\norm{B_f}^2\le32m$ gives
+$\norm{M_\delta^{-1}-M^{-1}}\le C_m\delta^2$. Since $F^{-1}\le I$,
+$\rho_\delta\ge(\mu^{-2}+C_m\delta^2)^{-1}$.
+
+Conversely $M_\delta\le M$. For a unit minimizing vector $v$ of $M$,
+$\norm{W_0v}^2\le\mu^2\le1$. The scalar inequality
+$0\le1-u/\sinh u\le u^2$ follows for $0\le u<1$ by comparison with the
+geometric series, and for $u\ge1$ directly. Thus
+$\ip v{F^{-1}v}\ge1-\delta^2$. These two estimates and the bounded
+Taylor remainder for $\delta\lambda_\delta$ prove
+$\lambda_\delta=\mu+O_m(\delta^2)$ uniformly in $N$.
+
+\topic{Reducing the spatial calculation to one variable}
+Section 10 writes each linear winding as an average of row or column
+sums with transverse law $p$. Let
+$\widehat p_j=\sum_y p_y e^{2\pi ijy/N}$. A horizontal sum sees only
+zero horizontal momentum, with normalized Fourier coefficients
+$\widehat p_j$ since a unit mode has link amplitude $1/N$. The two
+directions are orthogonal and have identical laws. On either axis the
+matrix is $\operatorname{diag}(d_j)+ww^*$, where
+$d_j=4N^2\sin^2(\pi j/N)$ and $|w_j|=|\widehat p_j|$.
+Other modes have frequencies at least 4. The rank-one determinant
+identity and $\widehat p_0=1$ give the unique root $s=\mu$ in $(0,1]$,
+\[
+ s^2\big(1+S_p(s)\big)=1,\qquad
+ S_p(s)=\sum_{j=1}^{N-1}\frac{|\widehat p_j|^2}{d_j-s^2}.              \tag{5}
+\]
+All denominators are positive and the left side increases strictly.
+
+\newpage
+\titleline{Which lattice gives the lowest harmonic gap?}
+For $m\ge36$, the unique minimizing even count in (5) is
+$N_0=32m-2$. This is the last lattice with no blocking. The following
+claim concerns the specified averaging rule, including its change at $32m$.
+
+\topic{Point winding}
+For $N<32m$, $p$ is a point mass. Write $S_N$ for this case and put
+$a=s/2$, $q=a/N$, $y=\arcsin q$, $X=Ny$. Logarithmic differentiation
+of the absolute value of
+$\prod_{j=0}^{N-1}(d_j-s^2)=-4N^{2N}\sin^2 X$ gives
+\[
+ S_N(s)=s^{-2}-\frac{\cot X}{2s\sqrt{1-q^2}},\qquad
+ S_\infty(s)=s^{-2}-\frac{\cot a}{2s}.
+\]
+The product follows by factoring $z^N-1$ at $z=e^{2iy}$ and its conjugate.
+For fixed $0<s\le1$, $S_N$ increases strictly to $S_\infty$. Indeed,
+$X=a\arcsin(q)/q\le\pi/4$ for $q\le1/8$. The derivative of
+$\cot X/\sqrt{1-q^2}$ with respect to $q$ is positive since
+\[
+ X'=\frac a{q^2}\int_0^q\frac{v^2\,dv}{(1-v^2)^{3/2}}
+ \le \frac{aq}{3(1-q^2)^{3/2}}
+ <\frac{q\sin X\cos X}{1-q^2},
+\]
+using $\sin X\cos X\ge2X/\pi\ge2a/\pi$. Since $X\ge a$ and
+$1/\sqrt{1-q^2}-1\le q^2$, we have
+$0<S_\infty-S_N\le1/(4N^2)$. The point roots decrease to
+$s_\infty$ given by $2s_\infty\tan(s_\infty/2)=1$.
+
+\topic{Blocked winding}
+For $N\ge32m$, Section 10 gives $\max p_y\le64/N$.
+For independent $I,J\sim p$, the chance of cyclic distance below
+$N/256$ is at most $(2N/256+1)64/N\le3/4$. Therefore
+$1-|\widehat p_1|^2\ge(1-\cos(\pi/128))/4\ge1/32768$.
+Using $d_1\le4\pi^2$ and all $|\widehat p_j|\le1$ gives
+\[
+ S_p(s)\le S_\infty(s)-\frac{1}{131072\pi^2}
+ < S_\infty(s)-\frac{1}{4N_0^2}\le S_{N_0}(s).
+\]
+Thus every blocked root is larger. Under (3), at fixed admissible $m$,
+$\lim_{x\downarrow0}\inf_N\Delta_{N,m}(x)=2\mu_{N_0,m}>
+2s_\infty=1.9203777478\ldots$. The strict limit comparison yields
+a floor of $1.92$ for sufficiently small $x$ under the analytic inputs.
+For a rational check of $2s_\infty$, the alternating series for sine and
+cosine through indices 7 and 8 bracket the sign change of
+$2s\sin(s/2)-\cos(s/2)$ between $2s=1.9203777478295$ and $1.9203777478296$.
+
+\topic{Reproduction and scope}
+Run \texttt{python3 check\_pinned\_modes.py} with NumPy. The harmonic
+values at $m=64$ are $1.920377762662$ for $N=2046$ and
+$1.926721759212$ for $N=2048$. This test does not determine the
+admissible physical pitch or simulate the interacting Hamiltonian.
+
+{\small\color{muted}Based on Yu Tong,
+\src{paper/UniformGap.tex}{\emph{A Uniform Finite-Volume Spectral Gap for SU(2) Yang--Mills
+Theory in 2+1 Dimensions}}, 2026. The proposed refinements are separate from Yu Tong's results.}
+\end{document}
