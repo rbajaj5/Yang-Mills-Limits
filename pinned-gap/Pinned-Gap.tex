@@ -27,21 +27,21 @@
 \raggedbottom
 \begin{document}
 \titleline{Two heat traces and the fully pinned gap}
-{\small\sffamily\color{muted}A comparison note on Yu Tong's finite-volume SU(2) theorem\par}
-For the gauge-invariant spectrum of $\LL_{x,1}=xH_{N,x}+P_N/x$, write
-$\Delta_{N,m}(x)=E_1-E_0$ in inverse side-length units. The comparison in
-\src{KSVacuum/HeatTrace.lean}{Yu Tong's Lean heat-trace module} gives a stronger
-constant if one retains the first excited weight in the denominator.
-For $T=41$ the new lower bound under those hypotheses is
+{\small\sffamily\color{muted}A corollary of Yu Tong's finite-volume estimates \enspace / \enspace for review\par}
+For the physical spectrum of $\LL_{x,1}=xH_{N,x}+P_N/x$, write
+$\Delta_{N,m}(x)=E_1-E_0$ in inverse side-length units. Fix the pin of
+\src{paper/UniformGap.tex}{Yu Tong's Theorem 2} with $m=2^j$ sufficiently large.
+We derive the following bound from the estimates in that manuscript.
 \[
  \color{accent}\boxed{\displaystyle
-   \frac{\log(9/2)}{41}=0.0366848\ldots
-   \quad\text{in place of}\quad
-   \frac{\log 2}{41}=0.0169060\ldots .}
+ \exists\,x_0(m)>0\quad\forall\,0<x\le x_0(m),\quad
+ \Delta_{N,m}(x)\ge 1.92\qquad (N\ge4\ {\rm even}).}
 \]
-This concerns the small-$x$ fully pinned part of the preparation path in
-\src{paper/UniformGap.tex}{Theorem 2}. The threshold in $x$ is unspecified.
-The unpinned theorem, the continuum limit and infinite volume are separate questions.
+Pages 3--6 give the spectral argument. Pages 7--9 prove the uniform
+matching (4). Page 10 gives a rational certificate. The threshold is
+unspecified. No claim is made for the unpinned or infinite-volume gap.
+The simpler fixed-tolerance comparison below improves $\log(2)/41$ to
+$\log(9/2)/41$ without taking the matching error to zero.
 
 \topic{A sharp inequality for the two-time ratio}
 Let $E_0\le E_1\le\cdots$ be discrete levels with multiplicities and finite
@@ -135,25 +135,27 @@ $0.100$ & 0.010000 & 0.181955\\
 \end{center}
 The values of $c$ here are illustrative.
 
-\labeltext{Verification}The standalone Lean file proves (1), the trace floor, the scalar step in (2) given a balanced pair, and the stability inequality on page 4. It imports only Mathlib. The physical hypotheses are inputs to these estimates.
+\labeltext{Verification}The file \texttt{PinnedGap.lean} proves (1), the trace floor, the scalar step in (2) given a balanced pair, and the stability inequality on page 4. It imports only Mathlib. The physical hypotheses are inputs to these estimates.
 
 \newpage
 \titleline{Why the first physical oscillator costs two quanta}
-\labeltext{Proposed extension}Fix a sufficiently large dyadic pitch $m$ as in
+\labeltext{Uniform small-box limit}Fix a sufficiently large dyadic pitch $m$ as in
 Yu Tong's Theorem 2. With $B$ the linear winding map and $W_0$ the free
 transverse frequency operator from \src{paper/UniformGap.tex}{Section 10}, put
 \[
  M=W_0^2+B^*B\ \text{on }\Sspace,\qquad
  \mu_{N,m}=\sqrt{\lambda_{\min}(M)}.
 \]
-Assuming the uniform comparisons of Sections 3 and 10--13 as specified
-below, the following argument gives
+We will prove the following limit using the cited estimates of
+Sections 3 and 10--13 of the manuscript.
 \[
  \color{accent}\boxed{\displaystyle
  \lim_{x\downarrow0}\ \sup_{\substack{N\ge4\\N\ {\rm even}}}
        \big|\Delta_{N,m}(x)-2\mu_{N,m}\big|=0.}                         \tag{3}
 \]
-This is an analytic extension for review. Uniform matching at each fixed enlarged time is essential. The physical matching and oscillator analysis remain outside the Lean proof.
+The argument needs arbitrarily large \emph{fixed} times. The one-sided
+bound of page 10 needs just one such time. Only the scalar steps have
+been formalized in Lean.
 
 \topic{The invariant oscillator}
 Write $\mu=\mu_{N,m}$. The winding estimate gives
@@ -201,25 +203,22 @@ $\ell=64\lceil T/(64\delta)\rceil$ and $t=\ell\delta\in[T,T+1]$ for
 small $x$. Write $G_\delta$ for the fully pinned, gauge-projected
 sampled oscillator, and $\lambda_\delta$ for its least mode frequency.
 
-\topic{The precise analytic input}
-The step to audit is uniform matching at every fixed $T$, with errors
-tending to zero. The fixed numerical tolerance of page 1 alone does
-not imply it. Use the common normalization in Sections 11--12 at
-$(\ell,2\ell)$ and the long-trace refinement in Section 13 at both
-$(\ell/2,\ell)$ and $(\ell,2\ell)$. All counts are multiples of 32.
-For each pair its short time is at least 40. The fixed enlargement of
-period ratios is allowed in Section 3. The terminal count is still
-$O_{m,T}(R^6)$, the lower bound for the time lengths in the determinant
-estimate only increases, and the long-trace loss is $O_{m,T}(\delta^2)$.
-The rounding is used only for these bounds and divisibility.
-The half-time pair supplies a refinement loss only. No equality of
-normalizations between different pairs is required. Thus for $k=1,2$,
+\topic{Matching at fixed time}
+Pages 7--9 prove the following estimate. For $k=1,2$ and $x$ sufficiently
+small there is a common slope $A=A(N,x,m,c,b)$ with
 \[
- \log Z(kt)=ktA+\log Z_{G_\delta}(kt)+o_{m,T}(1),\qquad
- D_{\rm phys}(t)-D_{G_\delta}(t)=o_{m,T}(1).                          \tag{4}
+ \begin{aligned}
+ \log Z(kt)&=ktA+\log Z_{G_\delta}(kt)+O_{m,c,T}(R^{-4}),\\
+ D_{\rm phys}(t)-D_{G_\delta}(t)&=O_{m,c,T}(R^{-4}).
+ \end{aligned}                                                        \tag{4}
 \]
-Here $Z$ is the continuous physical trace. The same $A$ for $k=1,2$ is
-essential. Equation (4) is the large-count input to the argument.
+Here $Z$ is the continuous physical trace. The constants are uniform
+in all even $N\ge m^2R^2$. The notation $Z_{G_\delta}$ includes its
+ground energy. The slope cancels exactly in the second line.
+For the smaller period we refine directly using the half-strength
+pin at that period. This avoids comparing the normalizations of
+two different meshes. The requirement $64\mid\ell$ can be relaxed to
+$32\mid\ell$.
 
 \topic{Extracting the two gaps}
 The twisted Mehler determinant in Section 13 is a spectral trace.
@@ -230,9 +229,10 @@ untwisted product. This defines $Q_{G_\delta}(u)$ at all positive
 real $u$, including off the mesh. Page 3's representation argument
 gives gap $g=2\lambda_\delta\le2$ by the constant trial (page 5).
 
-Both shifted traces satisfy $Q(41)\le3/2$ by the original time-40
-bound and monotonicity for the physical trace, and by the determinant
-bound for the oscillator. For either gap $d$ and $t\ge41$,
+For $t_0=32\delta\lceil 40/(32\delta)\rceil\le41$, Yu Tong's
+lines 5649--66 give $Q_{\rm phys}(41)\le Q_{\rm phys}(t_0)\le3/2$.
+The determinant estimate (lines 5427--50) gives $Q_{G_\delta}(41)\le11/10$
+also off the mesh, by the same frequency sum. For either gap $d$ and $t\ge41$,
 \[
  \tfrac12 e^{-td}\le\log(1+e^{-td})\le D(t)
  \le 2(Q(t)-1)\le e^{-(t-41)d}.
@@ -244,9 +244,8 @@ $e^{-2(T+1)}/4$. Then $D_{\rm phys}/D_{G_\delta}\in[1/2,3/2]$. Thus
  g-\frac{41g+\log 3}{t}\le\Delta_{N,m}(x)
  \le g+\frac{41g+\log 4}{t-41}.
 \]
-The last inequality uses \texttt{Excitations.gap\_window} at reference time $41$. The errors are $O(1/T)$. Page 5 gives $g=2\mu+O_m(\delta^2)$.
-Choose $T$ first and then the common $x$ threshold. This proves (3)
-under the stated inputs, without requiring a growing-time error bound.
+This window is proved in \texttt{Excitations.gap\_window} at reference time $41$. The errors are $O(1/T)$. Page 5 gives $g=2\mu+O_m(\delta^2)$.
+Choose $T$ first and then the common $x$ threshold. Together with the small counts this proves (3). No estimate for $T=T(x)$ is used.
 
 \newpage
 \titleline{Controlling the lowest mode uniformly in the mesh}
@@ -341,10 +340,10 @@ Using $d_1\le4\pi^2$ and all $|\widehat p_j|\le1$ gives
  S_p(s)\le S_\infty(s)-\frac{1}{131072\pi^2}
  < S_\infty(s)-\frac{1}{4N_0^2}\le S_{N_0}(s).
 \]
-Thus every blocked root is larger. Under (3), at fixed admissible $m$,
+Thus every blocked root is larger. By (3), at fixed admissible $m$,
 $\lim_{x\downarrow0}\inf_N\Delta_{N,m}(x)=2\mu_{N_0,m}>
 2s_\infty=1.9203777478\ldots$. The strict limit comparison yields
-a floor of $1.92$ for sufficiently small $x$ under the analytic inputs.
+the claimed floor. Page 10 gives a proof independent of this minimizer.
 For a rational check of $2s_\infty$, the alternating series for sine and
 cosine through indices 7 and 8 bracket the sign change of
 $2s\sin(s/2)-\cos(s/2)$ between $2s=1.9203777478295$ and $1.9203777478296$.
@@ -357,5 +356,225 @@ admissible physical pitch or simulate the interacting Hamiltonian.
 
 {\small\color{muted}Based on Yu Tong,
 \src{paper/UniformGap.tex}{\emph{A Uniform Finite-Volume Spectral Gap for SU(2) Yang--Mills
-Theory in 2+1 Dimensions}}, 2026. The proposed refinements are separate from Yu Tong's results.}
+Theory in 2+1 Dimensions}}, 2026. The refinement here is our deduction from that manuscript.}
+
+\newpage
+\titleline{Matching I. One mesh, four sampled traces}
+\labeltext{Sources}All line references are to
+\src{paper/UniformGap.tex}{Yu Tong's manuscript, revision \texttt{08d81ac}}.
+We use its regular-history estimates, Maxwell identities, one-slice
+gradient bound and trace refinement inequality as cited results.
+The argument below derives (4) without assuming a continuous trace
+comparison. It does not independently verify those results.
+
+\topic{What changes when the observation time changes?}
+Fix $c$ sufficiently small and then $m$ sufficiently large as in
+lines 4076--83. For any fixed $H>40$ let
+\[
+ 40\le t=\ell\delta\le H,\quad 32\mid\ell,\quad
+ k\in\{1,2\},\quad\alpha\in\{1/2,1\},\quad n=k\ell,\quad\beta=kt .
+\]
+Take the same $b,K,\delta$ as on page 4 and lines 4454--74. Constants
+below can depend on $m,c,H$. The periods are $x,x,\beta x$.
+The shrinking range in lines 859--92 allows, for example,
+$d_-=1/2$ and $d_+=2H+1$. Enlarging $H$ changes the constants and
+the $x$ threshold, with $c,m$ fixed (lines 875--78, 919--26).
+The terminal spatial count $N_b$ is a multiple of 32 and
+\[
+ \frac{c}{mR^2}<\delta\le\frac{c}{R^2},\quad
+ N_b\le mR^2,\quad n\le 2HmR^2/c,\quad v_b=nN_b^2=O(R^6).
+\]
+Every microscopic time count is $nK$, $K=b/a$ integral. Thus the
+period, parity and volume conditions on the regular-history proposition
+(lines 919--63) still hold. Changing $\ell$ leaves the spatial plan and all its pitches unchanged.
+
+\topic{The fourth comparison}
+Let $P=P_N/x$, $H_0=\LL_{x,0}$ on the physical space, and write
+\[
+ L_{k,0}(\alpha)=\log\Tr[(e^{-\delta\alpha P}e^{-\delta H_0})^n].
+\]
+Use the same restricted integral $I_{k,\alpha}$ as in lines 4484--95.
+The unpinned density has scalar term $\beta x A_b$ with $A_b$
+independent of period. The small ball gives
+$I_{k,\alpha}\ge e^{\beta xA_b-C R^7}$, since $v_b=O(R^6)$ and the
+total pin time is bounded. Lines 4539--79 therefore give
+\[
+ \begin{aligned}
+ L_{k,0}(\alpha)&\ge L_{k,0}(0)-C R^7,\\
+ 0\le L_{k,0}(\alpha)-\log I_{k,\alpha}
+ &\le e^{C R^7}\big(C R^6e^{-a_1 b^{-\kappa}}+
+                         e^{-\delta x^{-\kappa}}\big),\qquad \kappa=1/50 .
+ \end{aligned}
+\]
+Here $a_1>0$. A failed winding cut costs at least $2\alpha\delta
+x^{-\kappa}$. Thus even the short half-strength case has the indicated
+bound. It decays faster than every power of $R^{-1}$ since
+$\delta x^{-\kappa}\ge c e^{\kappa R}/(mR^2)$.
+
+\labeltext{Why this adds a case}Lines 4497--4512 list three pairs. The
+short circle with $\alpha=1/2$ is the only extra pair. The restrictions
+on the fields do not depend on $\alpha$. On the small ball the pin
+term decreases with strength, and the cut estimate above uses only
+$\alpha\ge1/2$. The next page checks the remaining dependence.
+
+\newpage
+\titleline{Matching II. A common linear term}
+\topic{Relative error before removing the fine variables}
+Use the Haar coordinates of lines 4584--4626. On the cut domain
+$d_0=4\pi N_b^4 x^{49/100}$ bounds the angles. Lines 4629--4755
+bound the action, pin and Haar log errors, respectively, by
+\[
+ C v_b(b^{47/100}+d_0^3/b),\qquad
+ C n\delta R^C d_0^3/x,\qquad C v_b d_0^2 .
+\]
+Their sum is $O(R^C x^{47/100})$ because $n\delta\le2H$ and
+$b^{-1}<mR^2/x$. The lifted seam uses isometries for any number of
+turns. The covariance estimate in lines 4767--4806 uses
+$\alpha\ge1/2$ and bounds the excluded Gaussian mass by
+$C R^6\exp(-a_2 x^{-1/100}/R^{14})$. For mass $p\le1/2$ the loss
+in the log is at most $2p$. Both estimates hold at every closure
+$\Omega$. Positive integration preserves these multiplicative bounds.
+
+\topic{Cancellation before taking limits}
+Write $P_*=xtA_b-2\ell N_b^2\log(16\pi^2)$ for the Haar prefactor
+in the log and $M_*=-\ell K\log c_a$ for the microscopic normalization
+(lines 4620--22, 5208--21). For a step $r\to r'=dr$, let $D_r$ be
+the block dimension, $T_r=\ell b/(2r')$ and $f_{r,0}$ the mean log
+determinant of the one-color symbol on the infinite time cover.
+The symbol is formed before imposing the time period (4973--99).
+The zero Fourier coefficient of each eliminated determinant gives
+\[
+ z_*=\sum_{r<b} T_r\left[
+ 24N_{r'}^2\log d+\tfrac32 D_r\log(2\pi r)-\tfrac32 f_{r,0}\right].
+\]
+By lines 5096--5155 the omitted terms cost $C k T_r D_r e^{-a_3 kT_r}$
+in the log, uniformly in $\Omega$. Numbering steps backwards from
+$i=0$ gives $T_r\ge (20/c)R^2 m^i$, $D_r\le C T_r^2$.
+Summing costs $O(e^{-a_4R^2})$ even for arbitrarily many steps.
+All $a_i$ are positive.
+
+The fixed-closure identity divides the microscopic amplitude by
+$\exp(kM_*)\prod_r\mathcal G_r$ to obtain the terminal integral.
+Combining the bounds as in lines 5273--91 gives, with
+$A=(P_*-M_*-z_*)/t$,
+\[
+ |L_{k,0}(\alpha)-\beta A-\log Z_{G_\delta,\alpha}(\beta)|
+ \le\varepsilon_R,\qquad \varepsilon_R=o(R^{-p})\quad(p>0).             \tag{6}
+\]
+Every term in the numerator of $A$ is linear in $\ell$ and independent
+of $k,\alpha$. The fourth pair $(1,1/2)$ uses exactly the same slope.
+No bound on $|A|$ is needed. Its three terms can individually diverge
+when the lattice is refined.
+
+\labeltext{Uniformity in (6)}The positive constants in the tails and
+the polynomial powers are fixed once $m,c,H$ are fixed. Every term on
+pages 7--8 is then superpolynomially small in $R$, including
+$R^C e^{-47R/100}$. The number of steps can depend on $N$, but their
+determinant error is bounded by the sum of the infinite geometric
+majorant $C\sum_{i\ge0}e^{-a_7(R^2+i)}$, $a_7>0$.
+
+\newpage
+\titleline{Matching III. Refining both circles}
+Work separately at $\beta=t,2t$. For $j\ge0$, let $L_j(\alpha)$ use
+mesh $\delta_j=2^{-j}\delta$ and $2^j n$ observations at this $\beta$.
+Write $\mathbb E_j$ for the tilted law at strength one at a single
+observation. By the refinement inequality and fixed-lattice trace
+limit of lines 5530--5593,
+\[
+ 0\le L_j(1)-L_{j+1}(1)\le
+ \frac{\beta\delta^2}{16}\,4^{-j}\mathbb E_j[x|\nabla P|^2],
+ \qquad L_j(1)\to\log Z(\beta).
+\]
+In that inequality the duration is fixed, the number of observations
+is any integer and the multiplier is bounded at each $N,x$.
+For the short trace use $\beta=t$ and $2^j\ell$ observations.
+The same monotonicity holds at strength $1/2$. We use no uniform
+speed of convergence in this last limit.
+
+\topic{A bound valid until the loss reaches one}
+Set $D_j=L_0(1)-L_j(1)$. While $D_j\le1$, convexity in strength and
+$-L_j'(1)=\beta\mathbb E_jP$ imply
+\[
+ \begin{aligned}
+ \tfrac\beta2\mathbb E_j P
+ &\le L_j(1/2)-L_j(1)\le L_0(1/2)-L_0(1)+D_j\\
+ &\le\beta(3+48m)+2\log(11/10)+2\varepsilon_R+1 .
+ \end{aligned}
+\]
+Indeed (6) cancels the shift. Lines 5309--34 and 5388--96 give
+$0\le E_\delta(\alpha)-e_f\le3+48m$ and the log cap, since
+$96m\delta^2\le1$ eventually. Thus $\mathbb E_j P\le C$.
+
+The unpinned marked marginal is unchanged by refinement, by semigroup
+composition. Its spatial blocking has no time offsets. A union bound
+over faces at scale $r$ costs $C(x/r)^2e^{-a_5 r^{-\kappa}}$.
+The tilted marginal costs at most $e^{CR^7+1}$ times the bare one
+by page 7 and $D_j\le1$. In the gradient bound (5461--70) the expected
+exceptional term is therefore at most
+\[
+ C x^{-1}e^{C R^7+1}\sum_{r\le b}(x/r)^{C+2} e^{-a_5 r^{-\kappa}}
+ \le C x^{-1}e^{C R^7+1-a_6 b^{-\kappa}}=o(1).
+\]
+Absorb the powers into half the exponential, then sum using growth of
+$r^{-\kappa}$ by at least $m^\kappa$ backwards. There is no factor $2^j$.
+Thus $\mathbb E_j[x|\nabla P|^2]\le C$ for both periods. The bare
+tail bound applies at the original spatial scales even when the
+observation mesh becomes finer than the microscopic time step. Only
+one marginal, placed at the time origin, is compared with the bare law.
+
+\topic{Closing the induction}
+Take $B=C\delta^2$ covering both circles. The loss increments are at
+most $B4^{-j}$ while $D_j\le1$. For $4B/3<1$, induction from zero gives
+$D_j\le(4B/3)(1-4^{-j})$. Pass to the limit. Each error in (6) at
+full strength becomes at most $\varepsilon_R+4B/3$. The defect costs
+at most $3\varepsilon_R+8B/3$, since the two losses have opposite
+signs there. This proves (4) with $H=T+1$.
+
+\newpage
+\titleline{A rational certificate for the 1.92 floor}
+This route uses (4) at one fixed time and avoids both the minimizing
+lattice argument and the upper trial for the first excited level.
+
+\topic{Two inverse moments of a cycle}
+Use (5), with $s=\mu\le1$, $u=N^{-2}$. Since $d_j\ge16$ for $j\ne0$
+and $|\widehat p_j|\le1$ for every probability law,
+\[
+ S_p(\mu)\le\sum_{j=1}^{N-1}\left(\frac1{d_j}+\frac{16}{15d_j^2}\right)
+ =\frac{1-u}{12}+\frac{1+10u-11u^2}{675}\le\frac{229}{2700}.
+\]
+Indeed $1/(d-\mu^2)-1/d=\mu^2/[d(d-\mu^2)]$. For the sums put
+$f(z)=\csc^2 z$. Logarithmically differentiating the sine product
+for $\sin(Nz)$ twice gives $\sum_{j=0}^{N-1}f(z+\pi j/N)=N^2f(Nz)$.
+Subtract $f(z)$, then match constants and coefficients of $z^2$ using
+$f(z)=z^{-2}+1/3+z^2/15+O(z^4)$ and $f''=6f^2-4f$. This gives
+$\sum_{j>0}f(\pi j/N)=(N^2-1)/3$ and
+$\sum_{j>0}f(\pi j/N)^2=(N^2-1)(N^2+11)/45$.
+Consequently
+\[
+ \color{accent}\mu^2\ge 2700/2929>(9601/10000)^2 .
+\]
+
+\topic{Choosing the thresholds in order}
+For $N<m^2R^2$, the lower localization estimate and the Gaussian
+ground trial of page 3 give $\Delta\ge2\mu-C_m N^{15}x^{1/4}$.
+Make this error at most $10^{-4}$ using $N^{15}\le m^{30}R^{30}$.
+
+For large counts fix $T=10^6$ and $H=10^6+1$. Take $x$ small enough for the page 5
+error $|2\lambda_\delta-2\mu|$ to be at most $10^{-4}$ and for
+$3\varepsilon_R+8B/3\le e^{-2(T+1)}/4$ on page 9. These are fixed
+positive tolerances independent of $N$. In particular $t\le T+1$
+and $g=2\lambda_\delta\le2$ imply the required defect tolerance
+$e^{-tg}/4$. Page 4 now gives
+\[
+ \Delta\ge g-\frac{41g+\log 3}{t}
+ > 1.9202-0.0001-\frac{84}{10^6}=1.920016>1.92.
+\]
+Taking the smaller threshold covers both ranges. The tiny defect
+tolerance is an existence argument. No evaluation of $e^{-2000002}$
+in floating point is required.
+
+\labeltext{Scope}\texttt{Refinement.lean} and \texttt{GapFloor.lean} check the
+scalar induction, errors and margins. The physical estimates, Fourier
+identities and their application to these operators are analytic
+arguments for independent review.
 \end{document}

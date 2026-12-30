@@ -2,6 +2,10 @@ Two-time bound: 5004 spectra with rational weights passed.
 At T=41: log(2)/41 = 0.0169060288, log(9/2)/41 = 0.0366848146.
 Compact separation: 1003 rational inputs including both breakpoints passed.
 Rational sine and cosine bounds: 1.9203777478295 < 2 s_inf < 1.9203777478296.
+Cycle inverse moments: 66 exact checks including 2046, 2048 and 2050.
+Refinement: 80 saturating steps and all 16 signed error corners passed.
+Squared-frequency margin: 7120271/292900000000. Final slack over 1.92: 1/62500.
+These tests check the scalar argument, not interacting heat traces.
 
 Harmonic checks only. No physical finite-x energies are computed.
 Point winding as N grows: 2 mu -> 1.920377747830

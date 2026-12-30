@@ -29,9 +29,9 @@ structure Excitations where
 namespace Excitations
 variable (S : Excitations) {t u : ℝ}
 
-def gap := S.energy 0
-def trace (s : ℝ) := 1 + ∑' j, exp (-s * S.energy j)
-def defect (s : ℝ) := 2 * log (S.trace s) - log (S.trace (2*s))
+@[expose] def gap := S.energy 0
+@[expose] def trace (s : ℝ) := 1 + ∑' j, exp (-s * S.energy j)
+@[expose] def defect (s : ℝ) := 2 * log (S.trace s) - log (S.trace (2*s))
 
 theorem first_weight (ht : 0 < t) : 1 + exp (-t * S.gap) ≤ S.trace t :=
   add_le_add le_rfl ((S.finite t ht).le_tsum 0 (fun _ _ => (exp_pos _).le))

@@ -1,6 +1,6 @@
 name = "pinned_gap"
 version = "0.1.0"
-defaultTargets = ["PinnedGap"]
+defaultTargets = ["PinnedGap", "Refinement", "GapFloor"]
 
 [leanOptions]
 warningAsError = true
@@ -13,3 +13,9 @@ rev = "6c5a9081e9b704f0d366214e1fd5e68e1538a4b2"
 
 [[lean_lib]]
 name = "PinnedGap"
+
+[[lean_lib]]
+name = "Refinement"
+
+[[lean_lib]]
+name = "GapFloor"
