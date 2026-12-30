@@ -1,0 +1,240 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.89in,top=0.91in,bottom=0.91in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr,booktabs}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Center flux and the Langevin spectral gap on a two-dimensional torus},pdfsubject={A proposed fixed-rank comparison for SU(N) and PSU(N)}}
+\setsansfont{Lato}
+\definecolor{ink}{HTML}{162F41}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{muted}{HTML}{435C70}
+\definecolor{wash}{HTML}{E9F5F2}
+\definecolor{line}{HTML}{BBD5D1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}2D YANG--MILLS\quad / \quad STOCHASTIC DYNAMICS}
+\fancyhead[R]{\sffamily\small\color{muted}30 DEC 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Research note for review\hspace{12pt} / \hspace{12pt}Heat-kernel action on the torus}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage\hspace{4pt} / \hspace{4pt}7}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\allowdisplaybreaks\raggedbottom\linespread{1.06}\selectfont
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\color{teal}\large #1 \quad}\textsf{\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\highlight}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}#1\end{minipage}}\endgroup\par}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\en}{\mathcal E}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{I}
+\newcommand{\w}{\omega}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\repo}{https://github.com/rbajaj5/Yang-Mills-Limits/blob/f7845097ad933f2c44abe9df38c2fcebb6af9dd1}
+\begin{document}\color{ink}
+\pdfbookmark[1]{Comparison at fixed rank}{p1}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont Center flux and the Langevin gap\par}
+{\sffamily\large\color{muted}When does a change of flux slow down a two-dimensional lattice diffusion?\par}
+\medskip
+The center of $\SU(N)$ gives a slow mode when the equilibrium law mixes distinct ’t Hooft fluxes. On the ordinary periodic $\SU(N)$ lattice there is only one bundle class. The distinction can be quantified for the fixed-speed dynamics of the \href{\repo/SU.md}{torus experiment}.
+
+\sub{Proposed result at fixed rank}
+Fix $N\ge2$ and heat area $\tau>0$. On the $m\times m$ square torus with even $m\ge4$, put $M=m^2$ and $\delta=\tau/M$. Let $\gamma_k$ denote the spectral gap with a fixed central twist $k\in\Z/N\Z$ on a single face of the $\SU(N)$ model. The ordinary model has $k=0$. Let $\bar\gamma$ denote the gap for the $\PSU(N)=\SU(N)/\Z_N$ model with all sectors included.
+
+\highlight{\textsf{\bfseries\color{teal}Fixed twist, including ordinary SU(N)}\quad For some $C=C(N,\tau)$,
+\[
+ e^{-C(1+\log M)^2}\ \le\ \gamma_k\ \le\ C m .
+\]
+\textsf{\bfseries\color{teal}All-sector PSU(N)}\quad As the mesh is refined,
+\[
+ \log\bar\gamma=-\frac{\pi^2(N-1)}{2\tau}\,M+O_{N,\tau}\big((1+\log M)^2\big).
+\]}
+Both comparisons apply on the full link space and on gauge-invariant functions. The first still allows the gap to tend to zero. It rules out a bound of order $\exp(-cM)$ at fixed rank for ordinary $\SU(N)$. Its constants need not be uniform as $N$ grows.
+
+\sub{Where the exponential comes from}
+The nearest distinct central lifts are $D=2\pi\sqrt{N-1}$ apart. A plaquette halfway between them pays heat-kernel cost $D^2/(8\delta)$. A test function detects this cost from above. Overlap of neighboring twisted laws gives the reverse estimate once mixing within a single twist has been controlled.
+
+\sub{Why a fixed twist is different}
+A fixed twist changes the boundary condition. There is no random choice of global flux for a test function to detect. In the quotient heat-kernel measure, distinct twists have positive weights at every refinement. Their labels can be inferred from the links with very small error. The test on page 5 uses only those links.
+\sub{What this says about the experiments}
+For $\SO(3)=\SU(2)/\{\pm I\}$ at $\tau=8$ the explicit $8\times8$ upper bound is $1.92\times10^{-11}$ (page 6). The \href{\repo/spectral-gap/README.md}{existing simulations} use $\SU(2)$. Their fundamental trace changes sign when one boundary lift is multiplied by $-I$ and does not define an undressed $\SO(3)$ Wilson loop. These bounds concern stochastic time. They give no physical Hamiltonian mass gap or new ordering of the three limits.
+
+\topic{02}{A fixed twist is a heat bridge}
+Use probability Haar measure, metric $N\Tr(X^*Y)$ on $\mathfrak{su}(N)$, and heat kernel $p_t$ for $\Delta/2$. Write $z=e^{2\pi i/N}I$, $\w=e^{2\pi i/N}$. For consistently oriented face holonomies $P_f$ and a distinguished last face $*$, define
+\[
+ \dd\mu_k=Z_k^{-1}p_\delta(z^kP_*)\prod_{f\ne *}p_\delta(P_f)\,\dd U,\qquad
+ \en_\mu(F)=\int\sum_e|\nabla_e F|^2\,\dd\mu .
+\]
+The gap is the infimum of $\en_\mu(F)/\Var_\mu F$ over nonconstant smooth functions, equivalently the form domain. The link generator is $\rho^{-1}\sum_e\mathrm{div}_e(\rho\nabla_e)$ for density $\rho$. For complex tests sum the real and imaginary variances and energies.
+
+\sub{Coordinates with controlled distortion}
+Index rows and columns modulo $m$ from zero. Write $X_{ij},V_{ij}$ for east and north links. Fix a spanning tree by setting $X_{ij}=I$ for $i<m-1$ and $V_{0j}=I$ for $j<m-1$. Store the gauge coordinates at all vertices except the root. Set $H_j=X_{m-1,j}$, $A=H_0$, $B=V_{0,m-1}$. Then
+\[
+ P_{ij}=X_{ij}V_{i+1,j}X_{i,j+1}^{-1}V_{ij}^{-1},\qquad
+ P_{m-1,j}\cdots P_{0,j}=H_jV_{0j}H_{j+1}^{-1}V_{0j}^{-1}.
+\]
+In increasing row order and decreasing column order let $Y_l$ be the prefix product of the first $l$ faces. Thus $Y_0=I$ and $Y_M=[A,B]=ABA^{-1}B^{-1}$. The inverse formulas are
+\[
+ H_j=Y_{jm}^{-1}A,\qquad
+ V_{ij}=Y_{(j+1)m-i}^{-1}Y_{(j+1)m}V_{0j}\quad (i\ge1).
+\]
+Given the handles $A,B$, first recover the $H_j$ from row endpoints, then the vertical links from unused interior prefixes. Each step preserves Haar measure by inversion and translation. Tree gauge has the same property by successive changes at vertices. Undoing it adds two gauge letters per link. Each reconstructed link is a word of bounded length, even after replacing $Y_M$ by the commutator. Bi-invariance and Cauchy--Schwarz bound the squared differential norm of the reconstruction by $CM$ after summing over $2M$ links.
+
+\sub{The resulting conditional law}
+Keep $Y_M=[A,B]$ in the inverse formulas. For the density put $W_l=Y_l$ for $0\le l<M$ and $W_M=z^k[A,B]$. Then $W_{l-1}^{-1}W_l$ gives the ordinary faces up to the last one, where it gives $z^kP_*$. Conditional on the handles, the interior density is
+\[
+ p_\tau(z^k[A,B])^{-1}\prod_{l=1}^{M}p_\delta(W_{l-1}^{-1}W_l).
+\]
+This is an $M$-step heat bridge of step $\delta$. Convolution leaves independent Haar gauge coordinates and a handle law proportional to $p_\tau(z^k[A,B])\,\dd A\,\dd B$. Hence $Z_k=\int p_\tau(z^k[A,B])\,\dd A\,\dd B>0$ is independent of $M$.
+
+Integrating all increments but one shows that each corrected face, for class functions, has density relative to $p_\delta$ bounded above and below by positive constants at fixed $N,\tau$. Indeed its remaining factor is an average of $p_{\tau-\delta}$ divided by $Z_k$. Compactness suffices since $\tau-\delta\ge\tau/2$.
+
+\topic{03}{Why the bridge has no second well}
+Write $d$ for the bi-invariant distance and $b=N^2-1$ for the dimension. Constants on pages 2--5 may depend on $N,\tau$. For $0<t\le\tau$ we use
+\[
+ c\,t^{b/2}e^{-d(x,y)^2/(2t)}\le p_t(x^{-1}y)
+ \le C\,t^{-b}e^{-d(x,y)^2/(2t)},\qquad
+ |\nabla\log p_t|\le C/t . \tag{1}
+\]
+The last estimate follows from \href{https://sites.math.northwestern.edu/~ehsu/Derivatives\%20of\%20Heat\%20Kernel\%20On\%20Manifold.pdf}{Hsu, Theorem 1.1}. Here is a short justification of the first two bounds. Ricci curvature is nonnegative. In the $\Delta/2$ clock the \href{https://fabricebaudoin.blog/2013/09/18/lecture-17-the-parabolic-harnack-inequality/}{Li--Yau Harnack inequality} compares an earlier value at $s$ to a later one at $t$ with factor $(t/s)^{b/2}\exp(d^2/(2(t-s)))$. Compare $p_{t^2}(I)\ge1$ (convolution and Cauchy--Schwarz) with $p_t(x^{-1}y)$ for $t\le1/2$. Bounded diameter absorbs the exponent difference.
+
+For the upper bound, shift the endpoints into radius-$t$ balls $U,V$ at $x,y$, each time adding $t^2$. Harnack costs a constant. For $T=t+2t^2$, the integrated kernel between these balls is at most
+\[
+ \sqrt{|U||V|}\,\exp(-d(U,V)^2/(2T)).
+\]
+Indeed for the heat semigroup $P_T$, differentiating the weighted squared norm and completing the square gives $\|e^{a\phi}P_T e^{-a\phi}\|_{2\to2}\le e^{a^2T/2}$ when $|\nabla\phi|\le1$. Use distance from $U$ and optimize $a$. Divide by both volumes, use $|U|,|V|\asymp t^b$ and $d(U,V)\ge(d(x,y)-2t)_+$. Compactness handles larger times.
+
+\sub{All strict nonempty sublevels are connected}
+For $1/3\le r\le2/3$ and arbitrary endpoints $u,v$, put
+\[
+ V(x)=d(u,x)^2/r+d(x,v)^2/(1-r).
+\]
+The minimum value is $d(u,v)^2$, by Cauchy--Schwarz and a constant-speed minimizing geodesic. We show that all local minima attain this value, including when $v$ is in the cut locus of $u$.
+
+A local minimum $x$ gives a locally energy-minimizing path by joining the two minimizing arcs at time $r$. Any nearby path has energy at least $V$ of its time-$r$ point. Smoothing a corner would strictly lower the energy, so the path is a single geodesic $u\exp(itH)$ with $H$ traceless Hermitian.
+
+The eigenangle spread of $H$ is at most $2\pi$. Otherwise at time $2\pi/\mathrm{spread}(H)<1$ the two extreme eigenvalues of the exponential coincide. In coordinates based at $u$, conjugate the initial segment by a small rotation of the extreme eigenvectors. This keeps both endpoints of that segment and its energy, but creates a corner. Shortening near the corner contradicts local minimality.
+
+Spread at most $2\pi$ implies a globally minimizing logarithm. Any other traceless logarithm, after rotations in equal-eigenvalue blocks, shifts angles $\theta_j$ by $2\pi n_j$, $\sum n_j=0$. Then $\sum n_j\theta_j\ge-\pi\sum|n_j|$ and $\sum n_j^2\ge\sum|n_j|$. Equality in the norm comparison only swaps extreme angles within a common exponential eigenspace. All minimizing logarithms of $u^{-1}v$ thus form one connected orbit under block unitary conjugation. Their time-$r$ points are connected. Each component of $\{V<a\}$ contains a local minimum by compactness of its closure and boundary value $a$. Hence there is only one component.
+
+\topic{04}{From midpoint estimates to the gap}
+For $n\ge2$, consider a bridge of duration $T=n\delta$ split after $j=\lfloor n/2\rfloor$ steps, with $r=j/n$. The midpoint density is proportional to $p_{rT}(u^{-1}x)p_{(1-r)T}(x^{-1}v)$. Its Poincaré constant $D_T$, in the ordinary metric at $x$, satisfies $D_T\le C(1+T^{-K})$ for a finite $K$, uniformly over the two endpoints.
+
+\sub{A polynomial bound for one split}
+For small $T$, (1) compares the unnormalized density to $e^{-V/(2T)}$ between factors $cT^b$ and $CT^{-2b}$. Comparison of variance, written as the best constant approximation in squared norm, and energy thus costs at most $CT^{-3b}$. For the exponential weight take a maximal $T$-separated net including a global minimum. There are $L\le CT^{-b}$ centers. Use radius-$2T$ balls $B_i$ and their Haar means $f_i$.
+
+From center $i$ to the minimum take a path in $\{V<V(x_i)+T\}$ by page 3. The open sublevel is path-connected. Extract a simple chain of at most $L$ overlapping balls along it. All radius-$7T$ enlargements along this chain have $V\le V(x_i)+CT$, since $V$ has a uniform Lipschitz bound. For neighbors $j,k$ the local Haar Poincaré inequality on the enlargement $B'_j$ gives
+\[
+ |f_j-f_k|^2\le CT^{2-b}\int_{B'_j}|\nabla f|^2\,\dd x .
+\]
+This follows by subtracting the enlarged-ball mean, using the two ball volumes and the Euclidean ball inequality in normal coordinates. Telescope along the chain, bounding the squared sum by $L$ times the sum of squares. Multiplication by the weight of $B_i$, at most $CT^b e^{-V(x_i)/(2T)}$, absorbs the cost of converting the gradients back to weighted integrals. Adding the within-ball terms and summing over $i$ costs at most $CL^3 T^2$ times the weighted energy. Since $L\le CT^{-b}$, after density comparison $K=6b$ suffices for this step. For $T$ bounded away from zero compare to Haar directly.
+
+\sub{Iterating conditional variance}
+Let $C_n$ be the worst interior Poincaré constant for $n$ steps, $C_1=0$. At the midpoint $x$ the two bridges are conditionally independent, with joint constant at most $D=\max(C_j,C_{n-j})$ by tensorization. For $h(x)=\E[F\mid x]$, differentiation gives the conditional mean of $\nabla_x F$ plus a covariance with the logarithmic derivative of the two incident step kernels. The normalizing derivative cancels in this covariance. By (1),
+\[
+ |\nabla h|^2\le 2\E[|\nabla_x F|^2\mid x]+ C\delta^{-2}\Var(F\mid x).
+\]
+Total variance now gives $C_n\le 2D_T+(1+C\delta^{-2}D_T)D$. Each level costs at most a polynomial in $M$ for $1+C_n$, over at most $\lceil\log_2 M\rceil$ levels. In particular,
+\[
+ 1+C_M\le [C(1+M)^K]^{\lceil\log_2 M\rceil}
+ \le \exp\{C'(1+\log M)^2\}
+\]
+after enlarging $K$ and $C$. Tensorization takes the maximum of the two child constants, so the two branches do not multiply one another.
+
+Repeat once for the two handles. Their marginal has bounded density ratio to Haar and only the final step depends on them, with score $O(1/\delta)$. Tensorize with the independent gauge coordinates and use the $CM$ distortion on page 2. This proves the claimed lower bound. For the upper bound use $\Re\Tr A/N$, a closed row loop with variance bounded below and only $m$ link derivatives of bounded size.
+
+\topic{05}{The cost of changing the flux}
+With probability Haar measure the quotient heat kernel lifted to $\SU(N)$ is
+\[
+ \bar p_\delta(P)=N^{-1}\sum_{a=0}^{N-1}p_\delta(z^aP).
+\]
+Expand its product over faces. A change of link lift shifts two adjacent face labels by opposite amounts. Along a dual spanning tree this moves every label to the last face, retaining just $k=\sum_f a_f\bmod N$. There are $N^{M-1}$ labelings per $k$. This is the finite-cover decomposition of \href{https://arxiv.org/pdf/math-ph/0501014\#page=11}{Lévy, equations (14)--(16)}. The label represents the ’t Hooft class in $H^2(T^2,\Z_N)$. For any lifted quotient observable, its law and integrated squared gradient are those of the mixture
+\[
+ \sum_{k=0}^{N-1}\alpha_k\mu_k,\qquad
+ \alpha_k=Z_k\big/\sum_l Z_l .
+\]
+Link translations are isometries and the covering is locally isometric. The auxiliary label is integrated out. Keeping it as a permanently frozen state variable would instead give a reducible process.
+
+\sub{Upper bound by a test on the links alone}
+The traceless logarithm criterion on page 3 gives $d(I,z^j)^2=4\pi^2 j(N-j)$ for $0\le j<N$, by subtracting $2\pi$ from $j$ of the angles $2\pi j/N$. Thus the least nonzero distance is $D=2\pi\sqrt{N-1}$. On the disjoint open balls of radius $D/2$ about $z^j$, put
+\[
+ \phi(P)=\w^j\min\{1,(D/2-d(P,z^j))/\delta\},\qquad F=\prod_f\phi(P_f).
+\]
+Set $\phi=0$ elsewhere. It is a Lipschitz class function and $\phi(zP)=\w\phi(P)$, so the product descends. Under $\mu_k$, $F=\w^{-k}$ if all corrected faces have distance below $D/2-\delta$ from $I$. Each fails with probability at most $C\delta^{-b}e^{-D^2/(8\delta)}$ by (1) and page 2. Hence $\Var F$ tends to $\Var_\alpha(\w^{-k})>0$. A link derivative has norm at most $2/\delta$ and vanishes unless an incident face fails. Consequently $\bar\gamma\le CM\delta^{-b-2}e^{-D^2/(8\delta)}$.
+
+\sub{Lower bound by overlap}
+Write $\eta_k=\int\min(\dd\mu_k,\dd\mu_{k+1})$, using densities on the common lifted space. Only the last kernel and normalization differ. Integrating the other faces as on page 2 gives
+\[
+ \eta_k\ge c\int\min(p_\delta(x),p_\delta(zx))\,\dd x
+ \ge c'\delta^{3b/2}e^{-D^2/(8\delta)}.
+\]
+Use a radius-$\delta$ ball about a midpoint from $I$ to $z^{-1}$ in (1). For $m_k=\E_{\mu_k}F$, integration against the common part gives $\eta_k|m_k-m_{k+1}|^2\le2(\Var_{\mu_k}F+\Var_{\mu_{k+1}}F)$. Telescope along the finite cycle and apply total variance. The mixture variance is bounded by $C_N'(\min_k\eta_k)^{-1}\sum_k\alpha_k\Var_{\mu_k}F$, where the constant may depend on $\tau$. Applying page 4 to each term gives
+\[
+ \bar\gamma\ge c\,\delta^{3b/2}
+ \exp\!\left(-D^2/(8\delta)-C(1+\log M)^2\right).
+\]
+Together the bounds give the claimed coefficient $D^2/(8\tau)$ of $M$ in $-\log\bar\gamma$.
+
+\topic{06}{A numerical bound for SO(3)}
+At $\tau=8$, set $\delta=8/M\le1/2$, $w=\delta/\pi$, $a=\pi/2-w$. For a lift of a face to $\SU(2)$ write $\theta=\arccos(\Tr P/2)\in[0,\pi]$. The distance from $I$ is $2\theta$. A real-valued test is
+\[
+ F=\prod_f\mathrm{clip}\!\left(\frac{\pi/2-\theta(P_f)}{w},-1,1\right).
+\]
+Each factor changes sign under $P\mapsto-P$. Flipping a link changes two signs. Thus $F$ is well-defined on $\SO(3)$ links. In component $k$ use corrected faces as on page 2. Outside the event that a corrected $\theta$ reaches $a$, the product equals $(-1)^k$.
+
+\sub{A one-face probability}
+For dimension $n\ge1$ the $\SU(2)$ character is $\sin(n\theta)/\sin\theta$ and the heat multiplier is $e^{-\delta(n^2-1)/8}$. In the sum over both twists the odd dimensions survive. Write $S(t)=\sum_{n\ \mathrm{odd}}e^{-t(n^2-1)/8}$. The complementary punctured torus contributes at most $S(8-\delta)/S(8)\le (1-e^{-(8-\delta)})^{-1}$ to the corrected one-face density relative to heat measure. This follows by the commutator integration on page 7 and $|\chi_n|/n\le1$. Similarly
+\[
+ |\E_\alpha(-1)^k|=\frac{\sum_{n\ \mathrm{even}}e^{-(n^2-1)}}{S(8)}
+ \le c_0=\frac{e^{-3}}{1-e^{-12}}.
+\]
+By Poisson summation of the differentiated Gaussian series the radial heat density is
+\[
+ \frac{2}{\pi} e^{\delta/8}\sqrt{\frac{8\pi}{\delta}}\frac{2}{\delta}\sin\theta
+ \sum_{l\in\Z}(\theta+2\pi l)e^{-2(\theta+2\pi l)^2/\delta}.
+\]
+For $l>0$ the pair $\pm l$ has nonpositive sum since $x e^{-2x^2/\delta}$ decreases on $[\pi,\infty)$. Keep only $l=0$, use $\sin\theta\le1$ and integrate from $a$ to infinity. Averaging over both twists with weights $\alpha_k$, the failure probability of each corrected face is at most
+\[
+ p=\frac{\sqrt{8\pi/\delta}\,\exp(\delta/8-2a^2/\delta)}{\pi(1-e^{-(8-\delta)})}.
+\]
+Now $\Var F\ge 1-Mp-(c_0+2Mp)^2$. Each face contributes a derivative of norm at most $1/(2w)$ on its taper only. Bound the squared sum of the two incident contributions by twice the sum of their squares, then count four links per face. This gives $\en(F)\le 2Mp/w^2$. On the $8\times8$ grid, $p<2.365\times 10^{-16}$ and $\Var F>0.99752$. Here the test has appreciable variance because both signs have appreciable probability. Under a single fixed twist the test instead converges in probability to one specific sign.
+
+\highlight{\textsf{\bfseries\color{teal}Upper bounds for the all-sector SO(3) gap at heat area 8}\par
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+$4\times4$\quad $1.07$ & $6\times6$\quad $8.05\times10^{-5}$ & $8\times8$\quad $1.92\times10^{-11}$
+\end{tabular*}\par\smallskip
+\small Divide the energy bound by the variance lower bound. The accompanying Python verifier checks these outward roundings with 45-digit interval arithmetic.}
+
+\topic{07}{What survives as rank grows}
+Here is a separate estimate uniform in $N\ge2$ for the quotient, at $\tau=8$. For all sufficiently fine grids with a threshold independent of rank,
+\[
+ \bar\gamma\le C\,\frac{M}{N}\exp\!\left(-\frac{NM}{128\tau}\right).
+\]
+The proof uses the \href{\repo/UNIFORM.md}{torus character and Brownian estimates} with the scalar noise direction removed. The sharp fixed-rank proof on page 5 has rank-dependent constants.
+
+\sub{Flux variance}
+For irreducible $\SU(N)$ representations $\lambda$ write $d_\lambda$ for dimension, $q_\lambda$ for the central exponent, $c_\lambda$ for the Casimir and $\chi_\lambda$ for the character. Two Haar integrations give $\E\chi_\lambda([A,B])=1/d_\lambda$ by Schur orthogonality. Thus
+\[
+ Z_k(t)=\sum_\lambda\w^{kq_\lambda}e^{-tc_\lambda/2},\quad Z_k=Z_k(8),\qquad
+ Z_0(t)\le\prod_{j\ge1}(1-e^{-tj/4})^{-2}.
+\]
+Indeed for Dynkin labels $l_j$, $c_\lambda\ge\sum_j j(N-j)l_j/N\ge\sum_j\min(j,N-j)l_j/2$ by the \href{https://arxiv.org/pdf/1911.07010\#page=2}{special-unitary Casimir formula}. For $t=8$ the product is bounded by $((1-e^{-2})/(1-2e^{-2}))^2<1.41$ using $\prod(1-b_j)\ge1-\sum b_j$. Hence $0.59< Z_k<1.41$ by separating the trivial term. The weights $\alpha_k$ dominate a fixed multiple of uniform, so $\Var_\alpha(\w^{-k})$ stays positive uniformly. For a corrected face, integrating the other faces gives a density relative to $p_\delta(x)$ of
+\[
+ Z_k^{-1}\sum_\lambda \w^{kq_\lambda}e^{-(8-\delta)c_\lambda/2}
+ \frac{\chi_\lambda(x^{-1})}{d_\lambda}
+ \le Z_0(8-\delta)/Z_k.
+\]
+This uses $|\chi_\lambda|/d_\lambda\le1$. Averaging with weights $\alpha_k$ cancels all terms except $q_\lambda=0\bmod N$, as used on page 6.
+
+\sub{An operator-norm cutoff}
+Let $b(h)$ vanish unless the sum of principal eigenangles is zero. There set it equal to $\mathrm{clip}(5-4\|h-I\|_{\rm op},0,1)$. Within distance $5/4<\sqrt2$ all eigenangles lie in $(-\pi/2,\pi/2)$ and their sum is locally constant. Two distinct central translates cannot both qualify. The angle differences would all be the same in $(-\pi,\pi)$, with sum zero. Use $\phi(P)=\sum_{j=0}^{N-1}\w^j b(z^{-j}P)$ in the product on page 5. Its differential norm is at most $4/\sqrt N$ almost everywhere by the chosen metric.
+
+For an ordinary $\SU(N)$ Brownian face, staying within operator distance one of $I$ throughout $[0,\delta]$ guarantees $b=1$ by continuity. The drift norm is at most $1/2$, and real and imaginary scalar martingale entries between unit vectors have brackets at most $\delta/N$. A $1/4$-net in each complex unit sphere costs at most $9^{4N}$ pairs. An exit for $\delta\le1$ requires a net entry of modulus at least $1/4$, hence a real component of magnitude at least $1/(4\sqrt2)$. The exponential martingale inequality bounds exit probability by $4\cdot9^{4N}e^{-N/(64\delta)}\le4e^{-N/(128\delta)}$ for $\delta\le1/(512\log9)$. Apply the face domination to the endpoint failure. If $p$ bounds this probability, the squared $L^2$ error from $\w^{-k}$ under the joint mixture is at most $4Mp$. It tends to zero uniformly in $N$. Each link derivative is bounded by $8/\sqrt N$ and can be nonzero only on a two-face exception. Thus $\en(F)\le256Mp/N$, giving the claimed estimate.
+
+{\small\color{muted}\textsf{\bfseries Method note.} \href{https://doi.org/10.1016/S0021-7824(03)00003-5}{Eberle's local loop-space argument} also uses bridge bisection. Pages 3--4 work with finite skeletons and do not assume a gap on pinned path space.}
+\end{document}

@@ -1,6 +1,6 @@
 # SU(2) Wilson loop correlations
 
-[Research ledger](../LEDGER.md) · [U(N) gap proof](BOUND.md) · [Printable strips](Wilson-Strips.pdf) · [Chain summaries](runs/) · [Reproduce](#reproduce)
+[Research ledger](../LEDGER.md) · [U(N) gap proof](BOUND.md) · [Center flux](CENTER-FLUX.md) · [Printable strips](Wilson-Strips.pdf) · [Chain summaries](runs/) · [Reproduce](#reproduce)
 
 **The SU(2) loop decorrelates quickly at first.** On an 8 × 8 grid, the effective rate falls from 9.27 to 4.09 over the first five strip pairs. Halving the time step gives 9.35 and 4.08 for the same pairs. The later intervals widen and no stable limiting rate is resolved. These data leave the [five open SU(N) cases](../LEDGER.md#five-open-cases) unchanged.
 
