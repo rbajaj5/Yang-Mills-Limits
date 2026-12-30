@@ -36,7 +36,7 @@ where each $B_k$ is standard in the matrix metric. This is the gradient diffusio
 Define
 
 ```math
-v_m(s;y,z)=\sum_{k<m} e_k(y)e_k(z)
+v_m(s;y,z)=\sum_{k=0}^{m-1} e_k(y)e_k(z)
   \frac{1-e^{-2\kappa_k s}}{\kappa_k}.
 ```
 

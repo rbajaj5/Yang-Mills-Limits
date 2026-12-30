@@ -140,7 +140,7 @@ Truncate only the outer sum to Dynkin height $H_\alpha\le h$ as defined in [UNIF
 
 ```math
 2e^{-(b/4-u)(h+1)}
-\prod_{j=1}^{N-1}(1-e^{-u\min(j,N-j)})^{-1},\qquad 0<u<b/4 .
+\prod_{j=1}^{N-1}(1-e^{-u\min(j,N-j)})^{-1},\qquad b/4 > u > 0 .
 ```
 
 This bounds both omitted tails by geometric sums, using the exact moment bounded by one and the truncated denominator at least one. It excludes floating-point roundoff. The code uses $u=b/16$. See [reference output](su-results.txt) and [tests](test_su.py), including independent $SU(2)$ Haar quadrature. These checks concern static inputs. The semigroup arguments establish the limit orders.
